@@ -1,4 +1,5 @@
 
+
 function callAPI(adress){
 fetch(adress)
   .then(response => {
@@ -15,4 +16,6 @@ fetch(adress)
     console.error(error); 
   });
 }
-callAPI("http://127.0.0.1:5000/AAPL")
+/**  Access values from the PyToJs API */
+const getStockInfo = (ticker) => {return callAPI("http://127.0.0.1:5000/"+ticker)};
+export {getStockInfo};

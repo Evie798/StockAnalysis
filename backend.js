@@ -1,5 +1,7 @@
 import http from 'node:http';
 import { createServer as createViteServer } from 'vite';
+import {getStockInfo} from "./src/pythonWrapper.js"
+
 
 async function startServer() {
 
@@ -27,17 +29,14 @@ async function startServer() {
                 'Content-Type': 'application/json'
             });
 
-            res.end(JSON.stringify({
-                ticker: ticker,
-                message: `Data for ${ticker}`
-            }));
+            res.end(JSON.stringify(
+                getStockInfo(ticker)
+            ));
 
             return;
         }
 
-        // --------------------------------
-        // Let Vite handle frontend requests
-        // --------------------------------
+        
 
         vite.middlewares(req, res, (error) => {
             if (error) {

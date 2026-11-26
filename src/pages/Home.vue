@@ -9,21 +9,8 @@ const stocks = ref([
     { name: 'Tesla', ticker: 'TSLA' }
 ])
 
-const selectedStock = new URLSearchParams(
-    window.location.search
-).get('stock')
 
-const stockData = ref(null)
 
-onMounted(async () => {
-    if (!selectedStock) return
-
-    const response = await fetch(
-        `/api/stock?stock=${encodeURIComponent(selectedStock)}`
-    )
-
-    stockData.value = await response.json()
-})
 </script>
 
 <template>
@@ -31,13 +18,11 @@ onMounted(async () => {
 
     <ul>
         <li v-for="stock in stocks" :key="stock.ticker">
-            <a :href="'/?stock=' + stock.ticker">
+            <a :href="'/stock/' + stock.ticker"> 
                 {{ stock.name }}
             </a>
         </li>
     </ul>
 
-    <div v-if="stockData">
-        <h2>Selected stock: {{ stockData.ticker }}</h2>
-    </div>
+    
 </template>
