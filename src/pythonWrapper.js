@@ -1,7 +1,7 @@
 
 
-function callAPI(adress){
-fetch(adress)
+async function callAPI(adress){
+return fetch(adress)
   .then(response => {
     if (response.ok) {
       return response.json(); 
@@ -10,12 +10,13 @@ fetch(adress)
     }
   })
   .then(data => {
-    console.log(data); 
+    console.log("pythonWrapper: Data recieved from python client") 
+    return data;
   })
   .catch(error => {
     console.error(error); 
   });
 }
 /**  Access values from the PyToJs API */
-const getStockInfo = (ticker) => {return callAPI("http://127.0.0.1:5000/"+ticker)};
+const getStockInfo = async (ticker) => {return await callAPI("http://127.0.0.1:5000/"+ticker)};
 export {getStockInfo};

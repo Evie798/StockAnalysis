@@ -21,19 +21,34 @@ const selectedStock = new URLSearchParams(
 const stockData = ref(null);
 
 onMounted(async () => {
-    if (!ticker) return
-    console.log("requesting data for "+ticker)
+    console.log("requesting data for "+ticker);
+    if (!ticker) return;
+    
 
     const response = await fetch(
         `/api/stock?stock=${encodeURIComponent(ticker)}`
-    )
+    );
     if (!response.ok) {
             throw new Error(`HTTP error: ${response.status}`);
         }
     
 
-    stockData.value = await response.json()
-    console.log(stockData.value)
+    const result = await response.json();
+
+    console.log("Full API response:", result);
+    console.log("Available keys:", Object.keys(result));
+    const timeSeries = result["Time Series (Daily)"];
+
+        stockData.value = Object.entries(timeSeries).map(
+            ([date, values]) => ({
+                date,
+                open: Number(values["1. open"]),
+                high: Number(values["2. high"]),
+                low: Number(values["3. low"]),
+                close: Number(values["4. close"]),
+                volume: Number(values["5. volume"])
+            })
+        ).reverse();
 })
 </script>
 
@@ -41,7 +56,7 @@ onMounted(async () => {
     <h1>{{ message }}</h1>
 
       <StockChart
-    v-if="stockData.length"
+    v-if="stockData"
     :data="stockData"
     :ticker="ticker"
   />

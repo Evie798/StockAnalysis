@@ -7,6 +7,7 @@ Request = stockAPI.ApiRequest("TIME_SERIES_DAILY","IBM")
 @app.route("/<string:ticker>",methods=["GET"])
 def home(ticker):
     Request.symbol = ticker
+    print("calling API for "+ticker+"...")
     return jsonify(Request.call())
 
 

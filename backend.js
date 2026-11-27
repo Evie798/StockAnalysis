@@ -28,9 +28,11 @@ async function startServer() {
             res.writeHead(200, {
                 'Content-Type': 'application/json'
             });
+            const result = await getStockInfo(ticker);
+
 
             res.end(JSON.stringify(
-                getStockInfo(ticker)
+                result
             ));
 
             return;
