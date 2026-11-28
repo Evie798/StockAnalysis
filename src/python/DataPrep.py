@@ -1,0 +1,62 @@
+from sklearn.preprocessing import StandardScaler
+from torch import tensor,float32
+import numpy as np
+
+
+
+def prepare_data(json):
+    """Prepare the inputs and outputs for an API call."""
+    keys = list(json["Time Series (Daily)"].keys())
+    keys.reverse()
+
+    input_scaler = StandardScaler()
+    target_scaler = StandardScaler()
+
+    # sliding window 20 days
+    daycount=0
+    trainX = np.zeros((len(keys)-20,20,4))
+    trainY = np.zeros((len(keys)-20,4))
+    sliding_window = []
+    for key in keys:
+    
+        vector = list(data["Time Series (Daily)"][key].values())[0:4]
+        if daycount >= 20:
+            trainY[daycount-20] = np.array(vector,dtype=float) - np.array(sliding_window[-1],dtype=float)
+            trainX[daycount-20] = sliding_window
+            sliding_window.append(vector)
+            sliding_window = sliding_window[1:21]
+        
+        
+        else:
+            sliding_window.append(vector)
+        daycount += 1    
+      
+
+
+    trainX = tensor(trainX, dtype=float32)
+    trainY = tensor(trainY, dtype=float32)   
+
+    split = int(len(trainX) * 0.8)
+
+    X_train = trainX[:split]
+    X_val = trainX[split:]
+
+    Y_train = trainY[:split]
+    Y_val = trainY[split:]
+
+    input_scaler.fit(
+        X_train.reshape(-1, 4)
+    )
+
+    X_train_scaled = input_scaler.transform(
+        X_train.reshape(-1, 4)
+    ).reshape(X_train.shape)
+
+    X_val_scaled = input_scaler.transform(
+        X_val.reshape(-1, 4)
+    ).reshape(X_val.shape)
+
+    Y_train_scaled = target_scaler.fit_transform(Y_train)
+    
+    Y_val_scaled = target_scaler.transform(Y_val)
+    return X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled

@@ -1,85 +1,37 @@
 import json
 import numpy as np
-import torch 
+from torch import nn, no_grad,optim, zeros
 from sklearn.preprocessing import StandardScaler
+import DataPrep
   
 with open("test_data.json", "r") as file:
     data = json.load(file)
+X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled = DataPrep.prepare_data(data)
 
-keys = list(data["Time Series (Daily)"].keys())
-keys.reverse()
-
-input_scaler = StandardScaler()
-target_scaler = StandardScaler()
-
-# sliding window 20 days
-daycount=0
-trainX = np.zeros((len(keys)-20,20,4))
-trainY = np.zeros((len(keys)-20,4))
-sliding_window = []
-for key in keys:
-    
-    vector = list(data["Time Series (Daily)"][key].values())[0:4]
-    if daycount >= 20:
-        trainY[daycount-20] = np.array(vector,dtype=float) - np.array(sliding_window[-1],dtype=float)
-        trainX[daycount-20] = sliding_window
-        sliding_window.append(vector)
-        sliding_window = sliding_window[1:21]
-        
-        
-    else:
-        sliding_window.append(vector)
-    daycount += 1    
-      
-trainX = torch.tensor(trainX, dtype=torch.float32)
-trainY = torch.tensor(trainY, dtype=torch.float32)   
-
-split = int(len(trainX) * 0.8)
-
-X_train = trainX[:split]
-X_val = trainX[split:]
-
-Y_train = trainY[:split]
-Y_val = trainY[split:]
-
-input_scaler.fit(
-    X_train.reshape(-1, 4)
-)
-
-X_train_scaled = input_scaler.transform(
-    X_train.reshape(-1, 4)
-).reshape(X_train.shape)
-
-X_val_scaled = input_scaler.transform(
-    X_val.reshape(-1, 4)
-).reshape(X_val.shape)
-
-Y_train_scaled = target_scaler.fit_transform(Y_train)
-Y_val_scaled = target_scaler.transform(Y_val)
-
-
-class LSTMModel(torch.nn.Module):
+class LSTMModel(nn.Module):
     def __init__(self, input_dim, hidden_dim, layer_dim, output_dim):
         super(LSTMModel, self).__init__()
         self.hidden_dim = hidden_dim
         self.layer_dim = layer_dim
-        self.lstm = torch.nn.LSTM(input_dim, hidden_dim, layer_dim, batch_first=True)
-        self.fc = torch.nn.Linear(hidden_dim, output_dim)
+        self.lstm = nn.LSTM(input_dim, hidden_dim, layer_dim, batch_first=True)
+        self.fc = nn.Linear(hidden_dim, output_dim)
 
     def forward(self, x, h0=None, c0=None):
         if h0 is None or c0 is None:
-            h0 = torch.zeros(self.layer_dim, x.size(
+            h0 = zeros(self.layer_dim, x.size(
                 0), self.hidden_dim).to(x.device)
-            c0 = torch.zeros(self.layer_dim, x.size(
+            c0 = zeros(self.layer_dim, x.size(
                 0), self.hidden_dim).to(x.device)
 
         out, (hn, cn) = self.lstm(x, (h0, c0))
         out = self.fc(out[:, -1, :])  # Take last time step
         return out, hn, cn
 
+
+# training left here for now
 model = LSTMModel(input_dim=4, hidden_dim=100, layer_dim=5, output_dim=4)
-criterion = torch.nn.MSELoss()
-optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+criterion = nn.MSELoss()
+optimizer = optim.Adam(model.parameters(), lr=0.001)
 
 num_epochs = 100
 #h0, c0 = None, None
@@ -93,13 +45,13 @@ for epoch in range(num_epochs):
 
     optimizer.zero_grad()
 
-    outputs, _, _ = model(X_train)
+    outputs, _, _ = model(X_train_scaled)
 
-    loss = criterion(outputs, Y_train)
+    loss = criterion(outputs, Y_train_scaled)
 
     loss.backward()
 
-    torch.nn.utils.clip_grad_norm_( #exploding gradients solved
+    nn.utils.clip_grad_norm_( #exploding gradients solved
         model.parameters(), max_norm=1.0
     )
 
@@ -109,11 +61,11 @@ for epoch in range(num_epochs):
 
     model.eval()
 
-    with torch.no_grad(): #disables calculation of gradients
+    with no_grad(): #disables calculation of gradients
 
-        val_outputs, _, _ = model(X_val)
+        val_outputs, _, _ = model(X_val_scaled)
 
-        val_loss = criterion(val_outputs, Y_val)
+        val_loss = criterion(val_outputs, Y_val_scaled)
 
 
 
