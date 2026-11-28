@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import StockChart from '../components/StockChart.vue'
+import BurgerMenu from '../components/BurgerMenu.vue'
 
 const message = ref('Welcome to the Website');
 
@@ -53,7 +54,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <h1>{{ message }}</h1>
+    <BurgerMenu/>
 
       <StockChart
     v-if="stockData"

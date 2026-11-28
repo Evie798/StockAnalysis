@@ -28,8 +28,22 @@ class LSTMModel(nn.Module):
         return out, hn, cn
 
 
+class RNNModel(nn.Module):
+    def __init__(self, input_size, hidden_size, output_size):
+        super(RNNModel, self).__init__()
+        self.hidden_size = hidden_size
+        self.rnn = nn.RNN(input_size, hidden_size, batch_first=True)
+        self.fc = nn.Linear(hidden_size, output_size)
+
+    def forward(self, x):
+        h0 = zeros(1, x.size(0), self.hidden_size).to(x.device)
+        out, _ = self.rnn(x, h0)
+        out = self.fc(out[:, -1, :])
+        return out
+
 # training left here for now
 model = LSTMModel(input_dim=4, hidden_dim=100, layer_dim=5, output_dim=4)
+model2 = RNNModel(input_size=4,hidden_size=40,output_size=4)
 criterion = nn.MSELoss()
 optimizer = optim.Adam(model.parameters(), lr=0.001)
 

@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import BurgerMenu from '../components/BurgerMenu.vue'
 
-const message = ref('Welcome to the Website')
 
 const stocks = ref([
     { name: 'Apple', ticker: 'AAPL' },
@@ -11,10 +11,12 @@ const stocks = ref([
 
 
 
-</script>
 
+
+</script>
 <template>
-    <h1>{{ message }}</h1>
+<BurgerMenu/>
+
 
     <ul>
         <li v-for="stock in stocks" :key="stock.ticker">
