@@ -19,7 +19,7 @@ def prepare_data(json):
     sliding_window = []
     for key in keys:
     
-        vector = list(data["Time Series (Daily)"][key].values())[0:4]
+        vector = list(json["Time Series (Daily)"][key].values())[0:4]
         if daycount >= 20:
             trainY[daycount-20] = np.array(vector,dtype=float) - np.array(sliding_window[-1],dtype=float)
             trainX[daycount-20] = sliding_window
@@ -35,7 +35,7 @@ def prepare_data(json):
 
     trainX = tensor(trainX, dtype=float32)
     trainY = tensor(trainY, dtype=float32)   
-
+    #splitting into training and validation sets
     split = int(len(trainX) * 0.8)
 
     X_train = trainX[:split]
@@ -44,6 +44,7 @@ def prepare_data(json):
     Y_train = trainY[:split]
     Y_val = trainY[split:]
 
+    # standardizing the Data
     input_scaler.fit(
         X_train.reshape(-1, 4)
     )
@@ -59,4 +60,11 @@ def prepare_data(json):
     Y_train_scaled = target_scaler.fit_transform(Y_train)
     
     Y_val_scaled = target_scaler.transform(Y_val)
+
+    # conversion back to tensor
+    X_train_scaled = tensor(X_train_scaled, dtype=float32)
+    X_val_scaled = tensor(X_val_scaled, dtype=float32)
+    Y_train_scaled = tensor(Y_train_scaled, dtype=float32)
+    Y_val_scaled = tensor(Y_val_scaled, dtype=float32)
+
     return X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled

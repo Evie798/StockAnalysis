@@ -44,49 +44,54 @@ class RNNModel(nn.Module):
 # training left here for now
 model = LSTMModel(input_dim=4, hidden_dim=100, layer_dim=5, output_dim=4)
 model2 = RNNModel(input_size=4,hidden_size=40,output_size=4)
-criterion = nn.MSELoss()
-optimizer = optim.Adam(model.parameters(), lr=0.001)
 
-num_epochs = 100
-#h0, c0 = None, None
-
-num_epochs = 200
-
-for epoch in range(num_epochs):
-
-
-    model.train()
-
-    optimizer.zero_grad()
-
-    outputs, _, _ = model(X_train_scaled)
-
-    loss = criterion(outputs, Y_train_scaled)
-
-    loss.backward()
-
-    nn.utils.clip_grad_norm_( #exploding gradients solved
-        model.parameters(), max_norm=1.0
-    )
-
-    optimizer.step()
+def train_model(model,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled):
+    criterion = nn.MSELoss()
+    optimizer = optim.Adam(model.parameters(), lr=0.001)
 
 
 
-    model.eval()
 
-    with no_grad(): #disables calculation of gradients
+    num_epochs = 200
 
-        val_outputs, _, _ = model(X_val_scaled)
-
-        val_loss = criterion(val_outputs, Y_val_scaled)
+    for epoch in range(num_epochs):
 
 
+        model.train()
 
-    if (epoch + 1) % 10 == 0:
+        optimizer.zero_grad()
+        try:
+            outputs, _, _ = model(X_train_scaled)
+        except ValueError: # RNN model only returns a value
+            outputs = model(X_train_scaled)    
 
-        print(
-            f"Epoch [{epoch+1}/{num_epochs}] "
-            f"Training Loss: {loss.item():.6f} "
-            f"Validation Loss: {val_loss.item():.6f}"
+        loss = criterion(outputs, Y_train_scaled)
+
+        loss.backward()
+
+        nn.utils.clip_grad_norm_( #exploding gradients solved
+            model.parameters(), max_norm=1.0
         )
+
+        optimizer.step()
+
+
+
+        model.eval()
+
+        with no_grad(): #disables calculation of gradients
+            try:
+                val_outputs, _, _ = model(X_val_scaled)
+            except ValueError:
+                val_outputs = model(X_val_scaled)
+            val_loss = criterion(val_outputs, Y_val_scaled)
+
+
+
+        if (epoch + 1) % 10 == 0:
+
+            print(
+                f"Epoch [{epoch+1}/{num_epochs}] "
+                f"Training Loss: {loss.item():.6f} "
+                f"Validation Loss: {val_loss.item():.6f}"
+            )
