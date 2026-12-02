@@ -1,6 +1,8 @@
 import requests
-
-APIKEY = "apikey=47DH8U3NHV7EKNXV"
+import json
+with open("APIKEY.json", "r") as file:
+    data = json.load(file)
+APIKEY = "apikey=" + data["APIKEY"]
 
 class ApiRequest():
     """Call stock API for data."""

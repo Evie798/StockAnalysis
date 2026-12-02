@@ -203,3 +203,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+./src/python/APIKEY.json
+src/python/APIKEY.json

@@ -1,5 +1,13 @@
-# Vue 3 + Vite
+This is the back and frontend to a web based stock analysis application
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+it runs on node.js, uses vue.js and uses AI models in pytorch
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+to run, install all rquired modules and type
+
+npm start
+
+to run the server, and 
+
+python PyToJS.py
+
+to make the backend API work.
