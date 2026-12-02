@@ -4,8 +4,7 @@ const displayNav = ref(false);
 const displayNavbar = () => {displayNav.value=!displayNav.value};
 </script>
 
-<template>
-    
+<template>    
     <button class="burger" v-on:click="displayNavbar()">
         <img class="burger" src="../assets/burger.svg">
     </button>

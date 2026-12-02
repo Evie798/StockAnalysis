@@ -1,6 +1,6 @@
 import http from 'node:http';
 import { createServer as createViteServer } from 'vite';
-import {getStockInfo} from "./src/pythonWrapper.js"
+import {getStockInfo} from "./pythonWrapper.js"
 
 
 async function startServer() {

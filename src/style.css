@@ -87,13 +87,16 @@ a:hover {
   outline-offset: 2px;
 }
 .topnav{
-  width: 440px;
-  height: 60px;
+  display: block;
+  width: 500px;
+  height: 200px;
   color: var(--black);
   border-color: var(--accent);
-  background: var(--black);
+  background-color: var(--black);
 }
 .topnavElem{
-  width: 440px;
+  color: var(--accent);
+  width: 500px;
   height: 20px;
+  background: var(--black);
 }
