@@ -1,5 +1,7 @@
 import requests
 import json
+
+# get the API Key from a file
 with open("APIKEY.json", "r") as file:
     data = json.load(file)
 APIKEY = "apikey=" + data["APIKEY"]
@@ -12,9 +14,9 @@ class ApiRequest():
 
     def __init__(self,func,symbol,interval="60min",adjusted=True,ext_hours=True,month="2009-01",outsize="compact",dtype="json",entitlement="delayed"):
      """Make Class for calling the stock API. \n
-        func: TIME_SERIES_DAILY or \n
+        func: TIME_SERIES_DAILY or _WEEKLY or _Monthly\n
         symbol: stock ticker \n
-        interval: 60min or
+        interval: 60min or 1, 5, 15, 30 followed by min as string
      """
      self.urlstart = "https://www.alphavantage.co/query?"
      self.func=func

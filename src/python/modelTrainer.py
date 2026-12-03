@@ -16,7 +16,7 @@ X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled = DataPrep.prepare_data(
 LSTM = models.model
 LSTM.load_state_dict(load("LSTM.pt", weights_only=True))
 RNN = models.model2
-LSTM.load_state_dict(load("RNN.pt", weights_only=True))
+RNN.load_state_dict(load("RNN.pt", weights_only=True))
 
 # train and save on random dataset of today
 models.train_model(LSTM,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled)

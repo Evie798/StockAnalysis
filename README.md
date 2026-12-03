@@ -10,4 +10,4 @@ to run the server, and
 
 python PyToJS.py
 
-to make the backend API work.
+to make the backend API work, you need an API by www.Alphavantage.co which will be stored under a file named APIKEY.josn with the entry {"APIKEY":"your key"}, this should be stored in src/python
