@@ -14,31 +14,30 @@ const stocks = ref([
 const route = useRoute();
 
 const ticker = route.params.ticker;
-const selectedStock = new URLSearchParams(
-    window.location.search
-).get('stock');
+const model = "LSTM"; // just get a model prediction for debugging
 
 
 const stockData = ref(null);
 
 onMounted(async () => {
-    console.log("requesting data for "+ticker);
+    console.log("requesting data for "+ticker); // call regular stock data
     if (!ticker) return;
     
 
-    const response = await fetch(
-        `/api/stock?stock=${encodeURIComponent(ticker)}`
+    
+    // calling the model via API
+    const responsePrediction = await fetch(
+        `/api/stock/model?stock=${encodeURIComponent(ticker)}&model=${encodeURIComponent(model)}`
     );
-    if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
+    if (!responsePrediction.ok) {
+            throw new Error(`HTTP error: ${responsePrediction.status}`);
         }
     
 
-    const result = await response.json();
+    const predictionResult = await responsePrediction.json();
+    console.log("The prediction:",predictionResult) //logging and testing for now
 
-    console.log("Full API response:", result);
-    console.log("Available keys:", Object.keys(result));
-    const timeSeries = result["Time Series (Daily)"];
+    const timeSeries = predictionResult["stock_data"]["Time Series (Daily)"];
 
         stockData.value = Object.entries(timeSeries).map(
             ([date, values]) => ({

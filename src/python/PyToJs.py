@@ -19,8 +19,15 @@ def call_model(ticker,model):
     model = String 'LSTM' or 'RNN'
     ticker = String
     """
-    data = home(ticker)
-    return jsonify(model_prediction.predict(model,data))
+    Request.symbol=ticker
+    data = Request.call()
+    
+    prediction = model_prediction.predict(model,data)
+    prediction = prediction.detach().cpu().numpy().tolist() # make it JSON serializable
+    return jsonify({
+        "stock_data": data,
+        "prediction": prediction
+    }) # merging two APIreq files to save a call
 
 
 if __name__ == "__main__":

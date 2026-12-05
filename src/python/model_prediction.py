@@ -19,7 +19,7 @@ def predict(model, data):
     data_arr = np.zeros((len(list(data["Time Series (Daily)"].keys())),4),dtype=float)
     # for easier coding
     data = data["Time Series (Daily)"]
-    for i,date in enumerate(data.keys()): 
+    for i,date in enumerate(data.keys()): #TODO: reverse Data?  
         data_arr[i] = np.array([data[date]["1. open"],data[date]["2. high"],data[date]["3. low"],data[date]["4. close"]])
     data_arr = tensor(data_arr, dtype=float32)
     data_arr = data_arr.unsqueeze(0)

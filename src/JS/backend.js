@@ -1,6 +1,6 @@
 import http from 'node:http';
 import { createServer as createViteServer } from 'vite';
-import {getStockInfo} from "./pythonWrapper.js"
+import {getStockInfo, getPrediction} from "./pythonWrapper.js"
 
 
 async function startServer() {
@@ -30,6 +30,20 @@ async function startServer() {
             });
             const result = await getStockInfo(ticker);
 
+
+            res.end(JSON.stringify(
+                result
+            ));
+
+            return;
+        }
+        if (url.pathname === '/api/stock/model'){
+            const ticker = url.searchParams.get('stock');
+            const model = url.searchParams.get('model');
+            res.writeHead(200, {
+                'Content-Type': 'application/json'
+            });
+            const result = await getPrediction(ticker, model);
 
             res.end(JSON.stringify(
                 result
