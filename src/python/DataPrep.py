@@ -14,8 +14,8 @@ def prepare_data(json):
 
     # sliding window 20 days
     daycount=0
-    trainX = np.zeros((len(keys)-20,20,4))
-    trainY = np.zeros((len(keys)-20,4))
+    trainX = np.zeros((max(0,len(keys)-20),20,4))
+    trainY = np.zeros((max(0,len(keys)-20),4))
     sliding_window = []
     for key in keys:
     
@@ -56,6 +56,7 @@ def prepare_data(json):
     X_val_scaled = input_scaler.transform(
         X_val.reshape(-1, 4)
     ).reshape(X_val.shape)
+    
 
     Y_train_scaled = target_scaler.fit_transform(Y_train)
     

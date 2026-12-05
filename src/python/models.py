@@ -4,9 +4,7 @@ from torch import nn, no_grad,optim, zeros
 from sklearn.preprocessing import StandardScaler
 import DataPrep
   
-with open("test_data.json", "r") as file:
-    data = json.load(file)
-X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled = DataPrep.prepare_data(data)
+
 
 class LSTMModel(nn.Module):
     def __init__(self, input_dim, hidden_dim, layer_dim, output_dim):

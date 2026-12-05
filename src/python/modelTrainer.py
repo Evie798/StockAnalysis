@@ -9,6 +9,9 @@ tickers=["AAPL","MSFT","IBM","TSLA","QQQ","KO","GTLB","NVDA","AMD","ANT","AMZN",
 # get a random dataset
 req = stockAPI.ApiRequest("TIME_SERIES_DAILY", choice(tickers))
 data = req.call()
+if not data:
+    raise ValueError("ERROR: No data recieved from API")
+    
 # standardize the data
 X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled = DataPrep.prepare_data(data)
 

@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "start": "node backend.js",
+    "start": "node src/JS/backend.js",
     "dev": "node backend.js",
     "test": "node src/pythonWrapper.js"
   },
