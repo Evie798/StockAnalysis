@@ -1,12 +1,12 @@
 import json 
 from torch import load, tensor,float32
-import models
+import model_classes as models
 import numpy as np
 
 LSTM = models.model
-LSTM.load_state_dict(load("LSTM.pt", weights_only=True))
+LSTM.load_state_dict(load("models/LSTM.pt", weights_only=True))
 RNN = models.model2
-RNN.load_state_dict(load("RNN.pt", weights_only=True))
+RNN.load_state_dict(load("models/RNN.pt", weights_only=True))
 # test and debug data
 with open("test_data.json", "r") as file:
     data = json.load(file)

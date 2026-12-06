@@ -23,6 +23,7 @@ const stocks = ref([
             <a :href="'/stock/' + stock.ticker"> 
                 {{ stock.name }}
             </a>
+            <img :src="'https://logoapi.sh/ticker/' + stock.ticker + '.svg'"></img>
         </li>
     </ul>
 

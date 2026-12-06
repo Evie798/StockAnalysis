@@ -81,22 +81,69 @@ a:hover {
   gap: var(--bar-gap);
   cursor: pointer;
   border-radius: 10px;
+  z-index: 1002;
 }
 .burger:focus-visible{
   outline: 2px solid #7dd3fc;
   outline-offset: 2px;
 }
-.topnav{
-  display: block;
-  width: 500px;
-  height: 200px;
-  color: var(--black);
-  border-color: var(--accent);
+
+.topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  padding: 70px 20px 20px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
   background-color: var(--black);
+  border-left: 1px solid var(--accent);
+
+  z-index: 1001;
 }
-.topnavElem{
+
+.topnavElem {
   color: var(--accent);
-  width: 500px;
-  height: 20px;
-  background: var(--black);
+  width: auto;
+  height: auto;
+  background: transparent;
+}
+
+.topnavElem:hover {
+  background: var(--accent-bg);
+}
+
+.close-nav {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 30px;
+  color: var(--text-h);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+/* Slide animation */
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+  transform: translateX(100%);
 }

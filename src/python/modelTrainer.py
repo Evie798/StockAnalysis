@@ -1,10 +1,23 @@
-import models
+import model_classes as models
 import stockAPI
 import DataPrep
 from random import choice
 from torch import load,save
 #list of stock tickers to train on
-tickers=["AAPL","MSFT","IBM","TSLA","QQQ","KO","GTLB","NVDA","AMD","ANT","AMZN","GOOGL","PLTR"] #to be continued
+tickers = [
+    "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN",
+    "META", "TSLA", "AVGO", "ORCL", "CRM",
+    "AMD", "INTC", "QCOM", "IBM", "ADBE",
+    "JPM", "BAC", "GS", "MS", "WFC",
+    "V", "MA", "AXP", "BLK", "C",
+    "LLY", "JNJ", "UNH", "ABBV", "MRK",
+    "PFE", "AMGN", "ISRG",
+    "WMT", "COST", "HD", "MCD", "NKE",
+    "KO", "PEP", "PG", "DIS", "NFLX",
+    "XOM", "CVX", "CAT", "GE", "HON",
+    "BA", "RTX", "TMUS", "VZ", "T",
+    "PLTR", "UBER", "ABNB", "SPY", "QQQ"
+]
 
 # get a random dataset
 req = stockAPI.ApiRequest("TIME_SERIES_DAILY", choice(tickers))
@@ -17,9 +30,9 @@ X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled = DataPrep.prepare_data(
 
 # load both models
 LSTM = models.model
-LSTM.load_state_dict(load("LSTM.pt", weights_only=True))
+LSTM.load_state_dict(load("models/LSTM.pt", weights_only=True))
 RNN = models.model2
-RNN.load_state_dict(load("RNN.pt", weights_only=True))
+RNN.load_state_dict(load("models/RNN.pt", weights_only=True))
 
 # train and save on random dataset of today
 models.train_model(LSTM,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled)

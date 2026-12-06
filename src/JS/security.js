@@ -1,4 +1,4 @@
-import { createHash } from "crypto";
+import { createHash,randomBytes } from "crypto";
 
 const hash = createHash('sha256');
 const forbidden = "\"\'#;,.<>\{\}+*\\"
@@ -22,7 +22,8 @@ function isClean(str){
  */
 function hashInputFields(str){
     if (isClean(str)){
-        return hash.update(str);
+        const salt = randomBytes(32).toString('hex');
+        return salt+":"+hash.update(str+salt);
     }
     else{
         throw new Error('Input not Clean');
