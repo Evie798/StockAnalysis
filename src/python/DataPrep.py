@@ -3,6 +3,31 @@ from torch import tensor,float32
 import numpy as np
 
 
+def prepare_prediction(data):
+    """Standardise Data and also return scaler for un-standardisation."""
+    data_arr = np.zeros((len(list(data["Time Series (Daily)"].keys())),4),dtype=float)
+    # for easier coding
+    data = data["Time Series (Daily)"]
+         
+    for i,date in enumerate(data):   
+        data_arr[i] = np.array([data[date]["1. open"],data[date]["2. high"],data[date]["3. low"],data[date]["4. close"]])
+    
+    # order needs to be from oldest to newest
+    np.flip(data_arr,axis=1)
+
+
+
+    
+    #scale the data
+    scaler = StandardScaler()
+    data_scaled = scaler.fit_transform(data_arr)
+
+    #turn data into tensor for model prediction 
+    data_scaled = tensor(data_scaled, dtype=float32)
+    # our models want batched data
+    data_scaled = data_scaled.unsqueeze(0)
+
+    return data_scaled,scaler
 
 def prepare_data(json):
     """Prepare the inputs and outputs for an API call."""

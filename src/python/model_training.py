@@ -35,7 +35,9 @@ RNN = models.model2
 RNN.load_state_dict(load("models/RNN.pt", weights_only=True))
 
 # train and save on random dataset of today
+print("Training LSTM...")
 models.train_model(LSTM,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled)
 save(LSTM.state_dict(),"LSTM.pt")
+print("Training RNN...")
 models.train_model(RNN,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled)
 save(RNN.state_dict(),"RNN.pt")

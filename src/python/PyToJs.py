@@ -23,7 +23,7 @@ def call_model(ticker,model):
     data = Request.call()
     
     prediction = model_prediction.predict(model,data)
-    prediction = prediction.detach().cpu().numpy().tolist() # make it JSON serializable
+    prediction = prediction.tolist() # make it JSON serializable
     return jsonify({
         "stock_data": data,
         "prediction": prediction
