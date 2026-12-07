@@ -155,3 +155,8 @@ a:hover {
     width: 800px;
     margin: 25px auto;
 }
+.icon{
+  height: 64px;
+  right:0px;
+  margin-left: 50px;
+}

@@ -206,3 +206,4 @@ dist-ssr
 
 ./src/python/APIKEY.json
 src/python/APIKEY.json
+db.env

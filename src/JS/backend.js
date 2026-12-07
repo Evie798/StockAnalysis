@@ -1,7 +1,8 @@
 import http from 'node:http';
 import { createServer as createViteServer } from 'vite';
-import {getStockInfo, getPrediction} from "./pythonWrapper.js"
-
+import {getStockInfo, getPrediction} from "./pythonWrapper.js";
+import {pool} from '../JS/db.js';
+import { json } from 'node:stream/consumers';
 
 async function startServer() {
 
@@ -50,6 +51,22 @@ async function startServer() {
             ));
 
             return;
+        }
+        if (url.pathname === '/db/stocklist'){
+            const query = url.searchParams.get('query');
+            try{
+            if (!query){
+                result = await pool.query("SELECT * FROM Stocks");
+            }
+            else{
+               result = await pool.query("SELECT * FROM Stocks WHERE Name Contains "+query+"OR Ticker CONTAINS "+ query); 
+            }
+            return JSON.stringify(result.rows);
+        }
+        catch (error) {
+            console.error(error);
+            res.status(500).json({ error: 'Database error' });
+    }
         }
 
         

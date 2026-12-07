@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import BurgerMenu from '../components/BurgerMenu.vue'
 
 
+
 const stocks = ref([
     { name: 'Apple', ticker: 'AAPL' },
     { name: 'Google', ticker: 'GOOG' },
@@ -22,8 +23,8 @@ const stocks = ref([
         <li v-for="stock in stocks" :key="stock.ticker">
             <a :href="'/stock/' + stock.ticker"> 
                 {{ stock.name }}
-            </a>
-            <img :src="'https://logoapi.sh/ticker/' + stock.ticker + '.svg'"></img>
+            
+            <img class="icon" :src="'https://logoapi.sh/ticker/' + stock.ticker + '.svg'"></img></a>
         </li>
     </ul>
 
