@@ -52,8 +52,10 @@ const chartOptions = computed(() => ({
 </script>
 
 <template>
+  <div class="Stockchart">
   <CanvasJSStockChart
     :options="chartOptions"
     :styles="{ width: '100%', height: '450px' }"
   />
+  </div>
 </template>

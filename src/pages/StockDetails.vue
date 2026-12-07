@@ -3,14 +3,11 @@ import { ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import StockChart from '../components/StockChart.vue'
 import BurgerMenu from '../components/BurgerMenu.vue'
+import {processData} from '../JS/stockAnalytics.js'
 
 const message = ref('Welcome to the Website');
 
-const stocks = ref([
-    { name: 'Apple', ticker: 'AAPL' },
-    { name: 'Google', ticker: 'GOOG' },
-    { name: 'Tesla', ticker: 'TSLA' }
-]);
+
 const route = useRoute();
 
 const ticker = route.params.ticker;
@@ -18,6 +15,7 @@ const model = "LSTM"; // just get a model prediction for debugging
 
 
 const stockData = ref(null);
+const predictionResultJSON = ref(null);
 
 onMounted(async () => {
     console.log("requesting data for "+ticker); // call regular stock data
@@ -38,6 +36,9 @@ onMounted(async () => {
     console.log("The prediction:",predictionResult) //logging and testing for now
 
     const timeSeries = predictionResult["stock_data"]["Time Series (Daily)"];
+    const lastDate = Object.keys(predictionResult["stock_data"]["Time Series (Daily)"]).sort().at(-1);
+    predictionResultJSON.value = processData(lastDate,predictionResult["prediction"]);
+    console.log("JSON pred:", predictionResultJSON.value);
 
         stockData.value = Object.entries(timeSeries).map(
             ([date, values]) => ({
@@ -59,5 +60,10 @@ onMounted(async () => {
     v-if="stockData"
     :data="stockData"
     :ticker="ticker"
+  />
+  <StockChart
+    v-if="predictionResultJSON"
+    :data="predictionResultJSON"
+    :ticker="'prediction'"
   />
 </template>

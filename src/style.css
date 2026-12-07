@@ -147,3 +147,11 @@ a:hover {
 .slide-leave-to {
   transform: translateX(100%);
 }
+
+.Stockchart{
+    width: 90%;
+    max-width: 1000px;
+    height: 350px;
+    width: 800px;
+    margin: 25px auto;
+}
