@@ -1,8 +1,13 @@
 
 import pg from 'pg';
 import dotenv from 'dotenv';
+import path from 'node:path';
 
-dotenv.config('../../db.env');
+dotenv.config({
+    path: './db.env'
+});
+console.log("Working directory:", process.cwd());
+console.log("Env path:", path.resolve('../../db.env'));
 
 const { Pool } = pg;
 

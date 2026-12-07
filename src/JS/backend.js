@@ -4,6 +4,13 @@ import {getStockInfo, getPrediction} from "./pythonWrapper.js";
 import {pool} from '../JS/db.js';
 import { json } from 'node:stream/consumers';
 
+console.log("Backend DB_PASSWORD exists:",
+    typeof process.env.DB_PASSWORD === 'string'
+);
+
+console.log("Backend DB_NAME:",
+    process.env.DB_NAME
+);
 async function startServer() {
 
   
@@ -52,22 +59,49 @@ async function startServer() {
 
             return;
         }
-        if (url.pathname === '/db/stocklist'){
-            const query = url.searchParams.get('query');
-            try{
-            if (!query){
-                result = await pool.query("SELECT * FROM Stocks");
-            }
-            else{
-               result = await pool.query("SELECT * FROM Stocks WHERE Name Contains "+query+"OR Ticker CONTAINS "+ query); 
-            }
-            return JSON.stringify(result.rows);
+        
+if (url.pathname === '/db/stocklist') {
+    const query = url.searchParams.get('query');
+    console.log("Stocklist endpoint reached!");
+
+    try {
+        let result;
+
+        if (!query) {
+            result = await pool.query(
+                'SELECT * FROM stocks'
+            );
+        } else {
+            result = await pool.query(
+                `SELECT * FROM stocks
+                 WHERE company_name ILIKE $1
+                 OR ticker ILIKE $1`,
+                [`%${query}%`]
+            );
         }
-        catch (error) {
-            console.error(error);
-            res.status(500).json({ error: 'Database error' });
+
+        res.writeHead(200, {
+            'Content-Type': 'application/json'
+        });
+
+        res.end(JSON.stringify(result.rows));
+        return;
+
+    } catch (error) {
+        console.error(error);
+
+        res.writeHead(500, {
+            'Content-Type': 'application/json'
+        });
+
+        res.end(JSON.stringify({
+            error: 'Database error'
+        }));
+
+        return;
     }
-        }
+}
+
 
         
 

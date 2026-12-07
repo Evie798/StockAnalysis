@@ -12,6 +12,5 @@ const displayNavbar = () => {displayNav.value=!displayNav.value};
   <a class="topnavElem" v-bind:href="'/'">Home</a>
   <a class="topnavElem">About</a>
   <a class="topnavElem">Contact</a>
-  <input type="text" placeholder="Search..">
 </div>
 </template>
