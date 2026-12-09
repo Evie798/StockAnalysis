@@ -20,9 +20,9 @@ onMounted(async () => {
             throw new Error(`HTTP error: ${responseDB.status}`);
         }    
     stocks.value = await responseDB.json();
-    console.log(stocks.value[0]);    
+    
 });
-async function searchDB(){
+    async function searchDB(){
     const responseDB = await fetch(
         `/db/stocklist?query=${encodeURIComponent(query.value)}`
         
@@ -40,8 +40,11 @@ async function searchDB(){
 </script>
 <template>
 <BurgerMenu/>
-<input v-model="query.value" placeholder="Search.." v-on:keyup.enter="searchDB">
-<button v-on:click="searchDB"></button>
+<div class="stockSearchBar">
+  <input v-model="query" placeholder="Search.." v-on:keyup.enter="searchDB">
+<button class="stockSearchButton" v-on:click="searchDB"></button>
+</div>
+
 
 
     <ul>

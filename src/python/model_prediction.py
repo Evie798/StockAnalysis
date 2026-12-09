@@ -28,9 +28,11 @@ def predict(model, data):
     for i in range(15): 
         result, _, _ = model(data_arr) 
         result_arr[0][i] = data_arr[0][-1]+result
-        data_arr = cat((result_arr,data_arr),dim=1)
+        data_arr = cat((data_arr,result_arr),dim=1)
+        print(data_arr)
     result_arr = scaler.inverse_transform(result_arr.detach().numpy().squeeze(0))    
     return result_arr 
+predict(data=data,model="LSTM")
 
 
 

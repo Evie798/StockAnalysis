@@ -28,5 +28,21 @@ function processData(lastDate, predData) {
         close: Number(entry[3])
     }));
 }
+/**
+ * get important Values for analysis like Volatility for predicted Data
+ * @param {JSON} predData
+ * @returns {JSON} pairs of end results 
+ */
+function performAnalysis(predData){
+    const range = predData.map( (key) => ({
+         date:key.date,
+         range:key.high-key.low,        
+    }))
+    const closingPrices = predData.map((key) => key.close)
+    //const SMA50 =closingPrices.slice(0,50).reduce((val1,val2) => val1+val2,0)/50;
+    const SMA20 =closingPrices.slice(0,20).reduce((val1,val2) => val1+val2,0)/20;
+    const alpha =2/13
+    const EMA12 =closingPrices.slice(1,13).reduce((val1,val2) => (1-alpha)*val1+alpha*val2,closingPrices[0]);
+}
 
 export {processData};
