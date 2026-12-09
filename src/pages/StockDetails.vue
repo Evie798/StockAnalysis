@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import StockChart from '../components/StockChart.vue'
 import BurgerMenu from '../components/BurgerMenu.vue'
-import {processData} from '../JS/stockAnalytics.js'
+import {processData,performAnalysis} from '../JS/stockAnalytics.js'
 
 const message = ref('Welcome to the Website');
 
@@ -16,9 +16,9 @@ const model = "LSTM"; // just get a model prediction for debugging
 
 const stockData = ref(null);
 const predictionResultJSON = ref(null);
+const predAnalytics = ref(null);
 
 onMounted(async () => {
-    console.log("requesting data for "+ticker); // call regular stock data
     if (!ticker) return;
     
 
@@ -31,14 +31,15 @@ onMounted(async () => {
             throw new Error(`HTTP error: ${responsePrediction.status}`);
         }
     
-
+    // get prediction and convert to JSON
     const predictionResult = await responsePrediction.json();
     console.log("The prediction:",predictionResult) //logging and testing for now
-
-    const timeSeries = predictionResult["stock_data"]["Time Series (Daily)"];
     const lastDate = Object.keys(predictionResult["stock_data"]["Time Series (Daily)"]).sort().at(-1);
     predictionResultJSON.value = processData(lastDate,predictionResult["prediction"]);
     console.log("JSON pred:", predictionResultJSON.value);
+
+    // get stock data to JSON
+    const timeSeries = predictionResult["stock_data"]["Time Series (Daily)"];
 
         stockData.value = Object.entries(timeSeries).map(
             ([date, values]) => ({
@@ -50,6 +51,10 @@ onMounted(async () => {
                 volume: Number(values["5. volume"])
             })
         ).reverse();
+            
+    // perform stock Analysis
+    predAnalytics.value=performAnalysis(predictionResultJSON);
+    console.log("Analytics:",predAnalytics.value);
 })
 </script>
 

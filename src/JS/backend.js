@@ -3,7 +3,9 @@ import { createServer as createViteServer } from 'vite';
 import {getStockInfo, getPrediction} from "./pythonWrapper.js";
 import {pool} from '../JS/db.js';
 import { json } from 'node:stream/consumers';
+import {isClean} from './security.js'
 
+// check for existing connection to Database
 console.log("Backend DB_PASSWORD exists:",
     typeof process.env.DB_PASSWORD === 'string'
 );
@@ -62,12 +64,13 @@ async function startServer() {
         
 if (url.pathname === '/db/stocklist') {
     const query = url.searchParams.get('query');
-    console.log("Stocklist endpoint reached!");
+    
+    
 
     try {
         let result;
 
-        if (!query) {
+        if (!query || !isClean(query)) {
             result = await pool.query(
                 'SELECT * FROM stocks'
             );

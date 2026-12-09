@@ -1,7 +1,7 @@
 import { createHash,randomBytes } from "crypto";
 
 const hash = createHash('sha256');
-const forbidden = "\"\'#;,.<>\{\}+*\\"
+const forbidden = "\"\'#;,.<>\{\}+*\\";
 
 /**
  * checks entry for forbidden characters
@@ -9,7 +9,7 @@ const forbidden = "\"\'#;,.<>\{\}+*\\"
  * @returns {bool} 
  */
 function isClean(str){
-    for (i=0;i<forbidden.length();i++){
+    for (let i=0;i<forbidden.length;i++){
         if (str.includes(forbidden.charAt(i))){
             return false;
         }
@@ -29,5 +29,5 @@ function hashInputFields(str){
         throw new Error('Input not Clean');
     }
 }
-export {hashInputFields};
+export {hashInputFields, isClean};
 

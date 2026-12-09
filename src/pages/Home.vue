@@ -1,11 +1,12 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import BurgerMenu from '../components/BurgerMenu.vue'
+import StockSearch from '../components/StockSearch.vue'
 
 
-const query= ref(null) 
-query.value = ""
-const stocks = ref(null)
+const query= ref(null); 
+query.value = "";
+const stocks = ref(null);
 onMounted(async () => {
     console.log("requesting data from DB"); // call regular stock data
     
@@ -40,21 +41,6 @@ onMounted(async () => {
 </script>
 <template>
 <BurgerMenu/>
-<div class="stockSearchBar">
-  <input v-model="query" placeholder="Search.." v-on:keyup.enter="searchDB">
-<button class="stockSearchButton" v-on:click="searchDB"></button>
-</div>
-
-
-
-    <ul>
-        <li v-for="stock in stocks"">
-            <a :href="'/stock/' + stock.ticker"> 
-                {{ stock.company_name }}
-            
-            <img class="icon" :src="'https://logoapi.sh/ticker/' + stock.ticker + '.svg'"></img></a>
-        </li>
-    </ul>
-
+<StockSearch/>
     
 </template>
