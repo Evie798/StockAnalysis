@@ -9,7 +9,8 @@ import {processData,performAnalysis} from '../JS/stockAnalytics.js'
 const route = useRoute();
 
 const ticker = route.params.ticker;
-const model = "LSTM"; // just get a model prediction for debugging
+//const model = route.query.model;
+const model = "LSTM";
 
 
 const stockData = ref(null);
@@ -52,7 +53,7 @@ onMounted(async () => {
             
     // perform stock Analysis
     predAnalytics.value=performAnalysis(predictionResultJSON.value);
-    console.log("Analytics:",predAnalytics.value);
+    console.log("Analytics:",Object.keys(predAnalytics.value));
 })
 </script>
 
@@ -69,4 +70,6 @@ onMounted(async () => {
     :data="predictionResultJSON"
     :ticker="'prediction'"
   />
+
+
 </template>

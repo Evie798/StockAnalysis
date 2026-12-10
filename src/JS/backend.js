@@ -104,6 +104,43 @@ if (url.pathname === '/db/stocklist') {
         return;
     }
 }
+if (url.pathname === '/db/model') {
+    const query = url.searchParams.get('model');
+    
+    
+
+    try {
+        let result;
+
+        if (isClean(query)) {
+            result = await pool.query(
+                'SELECT * FROM Models'
+            );
+        } else {
+            return;
+        }
+
+        res.writeHead(200, {
+            'Content-Type': 'application/json'
+        });
+
+        res.end(JSON.stringify(result.rows));
+        return;
+
+    } catch (error) {
+        console.error(error);
+
+        res.writeHead(500, {
+            'Content-Type': 'application/json'
+        });
+
+        res.end(JSON.stringify({
+            error: 'Database error'
+        }));
+
+        return;
+    }
+}
 
 
         

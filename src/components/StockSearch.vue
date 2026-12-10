@@ -33,7 +33,7 @@ onMounted(async () => {
 </script>
 <template>
 <div class="stockSearchBar">
-  <input v-model="query" placeholder="Search.." v-on:keyup.enter="searchDB">
+  <input class="stockSearchBar" v-model="query" placeholder="Search.." v-on:keyup.enter="searchDB">
 <button class="stockSearchButton" v-on:click="searchDB"></button>
 </div>
 <div>
@@ -41,7 +41,7 @@ onMounted(async () => {
 
     <ul>
         <li v-for="stock in stocks"">
-            <a :href="'/stock/' + stock.ticker"> 
+            <a class="stockLink" :href="'/models?stock=' + stock.ticker"> 
                 {{ stock.company_name }}
             
             <img class="icon" :src="'https://logoapi.sh/ticker/' + stock.ticker + '.svg'"></img></a>

@@ -17,6 +17,10 @@ const routes = [
         path: '/stock/:ticker',
         component: StockDetails
     }
+    {
+        path: '/models',
+        component: Models
+    }
 ];
 
 const router = createRouter({

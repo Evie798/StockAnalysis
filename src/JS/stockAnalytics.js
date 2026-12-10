@@ -47,12 +47,30 @@ function performAnalysis(predData){
     const SMA20 =closingPrices.slice(0,20).reduce((val1,val2) => val1+val2,0)/20;
     const alpha =2/13
     const EMA12 =closingPrices.slice(1,13).reduce((val1,val2) => (1-alpha)*val1+alpha*val2,closingPrices[0]);
+    // calculate RSI
+    for (let price=1; price<closingPrices.length;price++){
+        const wins = [];
+        const losses = [];
+        if (closingPrices[price]>closingPrices[price-1]){
+            wins.push(closingPrices[price]-closingPrices[price-1]);
+        }
+        else if (closingPrices[price]<closingPrices[price-1]){
+            losses.push(closingPrices[price]-closingPrices[price-1]);
+        }
+        else{
+            continue;
+        }
+    }
+    const avgGain = wins/closingPrices.length;
+    const avgLos = losses/closingPrices.length;
+    const RSI = 100-(100/(avgGain/avgLos));
     // TODO: complete
     return {
         closingPrices,
         range,
         SMA20,
         EMA12,
+        RSI,
     };
 }
 

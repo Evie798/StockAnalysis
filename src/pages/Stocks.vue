@@ -1,34 +1,46 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import BurgerMenu from "../components/BurgerMenu.vue"
+import BurgerMenu from '../components/BurgerMenu.vue'
+import StockSearch from '../components/StockSearch.vue'
 
-const message = ref('About us')
 
-const stocks = ref([
-    { name: 'Apple', ticker: 'AAPL' },
-    { name: 'Google', ticker: 'GOOG' },
-    { name: 'Tesla', ticker: 'TSLA' }
-])
-
-const selectedStock = new URLSearchParams(
-    window.location.search
-).get('stock')
-
-const stockData = ref(null)
-
+const query= ref(null); 
+query.value = "";
+const stocks = ref(null);
 onMounted(async () => {
-    if (!selectedStock) return
+    console.log("requesting data from DB"); // call regular stock data
+    
 
-    const response = await fetch(
-        `/api/stock?stock=${encodeURIComponent(selectedStock)}`
-    )
+    
+    // calling the Database for a list of all trained on stocks
+    const responseDB = await fetch(
+        `/db/stocklist?query=${encodeURIComponent(query.value)}`
+        
+    );
+    if (!responseDB.ok) {
+            throw new Error(`HTTP error: ${responseDB.status}`);
+        }    
+    stocks.value = await responseDB.json();
+    
+});
+    async function searchDB(){
+    const responseDB = await fetch(
+        `/db/stocklist?query=${encodeURIComponent(query.value)}`
+        
+    );
+    if (!responseDB.ok) {
+            throw new Error(`HTTP error: ${responseDB.status}`);
+        }    
+    stocks.value = await responseDB.json();
+}
 
-    stockData.value = await response.json()
-})
+
+
+
+
 </script>
-
 <template>
-    <BurgerMenu></BurgerMenu>
-    <h1>{{ message }}</h1>
-
+<BurgerMenu/>
+<StockSearch/>
+    
 </template>
