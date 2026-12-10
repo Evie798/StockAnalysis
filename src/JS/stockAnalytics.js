@@ -34,17 +34,26 @@ function processData(lastDate, predData) {
  * @returns {JSON} pairs of end results 
  */
 function performAnalysis(predData){
-    // FIXME: map is for arrays only
     const range = {};
-    for (key in predData){
-        range =
-    }
-    const closingPrices = predData.map((key) => key.close)
+    const closingPrices = [];
+
+    Object.values(predData)
+    .filter(item => item && item.date)
+    .forEach(item => {
+        range[item.date] = Math.abs(item.high - item.low);
+        closingPrices.push(item.close);
+    });
     //const SMA50 =closingPrices.slice(0,50).reduce((val1,val2) => val1+val2,0)/50;
     const SMA20 =closingPrices.slice(0,20).reduce((val1,val2) => val1+val2,0)/20;
     const alpha =2/13
     const EMA12 =closingPrices.slice(1,13).reduce((val1,val2) => (1-alpha)*val1+alpha*val2,closingPrices[0]);
     // TODO: complete
+    return {
+        closingPrices,
+        range,
+        SMA20,
+        EMA12,
+    };
 }
 
 export {processData, performAnalysis};

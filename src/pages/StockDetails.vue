@@ -5,8 +5,6 @@ import StockChart from '../components/StockChart.vue'
 import BurgerMenu from '../components/BurgerMenu.vue'
 import {processData,performAnalysis} from '../JS/stockAnalytics.js'
 
-const message = ref('Welcome to the Website');
-
 
 const route = useRoute();
 
@@ -53,7 +51,7 @@ onMounted(async () => {
         ).reverse();
             
     // perform stock Analysis
-    predAnalytics.value=performAnalysis(predictionResultJSON);
+    predAnalytics.value=performAnalysis(predictionResultJSON.value);
     console.log("Analytics:",predAnalytics.value);
 })
 </script>
