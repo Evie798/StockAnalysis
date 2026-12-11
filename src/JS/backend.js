@@ -26,6 +26,7 @@ async function startServer() {
     const server = http.createServer(async (req, res) => {
 
         const url = new URL(req.url, 'http://localhost');
+        console.log("REQUEST RECEIVED:", req.url);
 
         // --------------------------------
         // Backend API routes
@@ -104,21 +105,18 @@ if (url.pathname === '/db/stocklist') {
         return;
     }
 }
-if (url.pathname === '/db/model') {
-    const query = url.searchParams.get('model');
-    
+if (url.pathname === '/db/models') {
+    console.log("querying...");
     
 
     try {
         let result;
 
-        if (isClean(query)) {
-            result = await pool.query(
-                'SELECT * FROM Models'
-            );
-        } else {
-            return;
-        }
+        
+        result = await pool.query(
+            'SELECT * FROM Models'
+        );
+        
 
         res.writeHead(200, {
             'Content-Type': 'application/json'
@@ -137,7 +135,6 @@ if (url.pathname === '/db/model') {
         res.end(JSON.stringify({
             error: 'Database error'
         }));
-
         return;
     }
 }

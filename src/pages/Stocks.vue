@@ -14,8 +14,7 @@ onMounted(async () => {
     
     // calling the Database for a list of all trained on stocks
     const responseDB = await fetch(
-        `/db/stocklist?query=${encodeURIComponent(query.value)}`
-        
+        `/db/stocklist?query=${encodeURIComponent(query.value)}`   
     );
     if (!responseDB.ok) {
             throw new Error(`HTTP error: ${responseDB.status}`);

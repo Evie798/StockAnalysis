@@ -8,14 +8,11 @@ const route = useRoute();
 const ticker = route.query.stock;
 const models = ref(null);
 onMounted(async () => {
-    console.log("requesting data from DB"); // call regular stock data
+    console.log("requesting data from DB"); // call DB
     
-
-    
-    // calling the Database for a list of all trained on stocks
+    // calling the Database for a list of all models
     const responseDB = await fetch(
-        `/db/models}`
-        
+        `/db/models`
     );
     if (!responseDB.ok) {
             throw new Error(`HTTP error: ${responseDB.status}`);
@@ -32,12 +29,17 @@ onMounted(async () => {
 </script>
 <template>
 <BurgerMenu/>
+<h1>Chose a Model to use</h1>
 <div v-if="models">
     <ul>
-        <li v-for="model in models"">
-            <a  :href="'/stock/' + stock.ticker +'?model='+model"> 
-                {{ model.name }} 
+        <li v-for="model in models">
+            <div>
+                <h3>{{ model.name }}</h3>
+                <p>{{ model.info }}</p>
+            <a  :href="'/stock/' + ticker +'?model='+model.query"> 
+                use 
             </a>
+            </div>
         </li>
     </ul>
 </div>

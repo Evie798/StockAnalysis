@@ -1,8 +1,11 @@
 import model_classes as models
 import stockAPI
 import DataPrep
+import json
 from random import choice
 from torch import load,save
+from datetime import date
+
 #list of stock tickers to train on
 tickers = [
     "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN",
@@ -20,11 +23,16 @@ tickers = [
 ]
 
 # get a random dataset
-req = stockAPI.ApiRequest("TIME_SERIES_DAILY", choice(tickers))
+ticker = choice(tickers)
+req = stockAPI.ApiRequest("TIME_SERIES_DAILY", ticker)
 data = req.call()
 if not data:
     raise ValueError("ERROR: No data recieved from API")
-    
+
+# store training data in file
+with open("./training_data/"+ticker+"_"+str(date.today())+".json","w") as file:
+    json.dump(data, file, indent=4)
+
 # standardize the data
 X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled = DataPrep.prepare_data(data)
 

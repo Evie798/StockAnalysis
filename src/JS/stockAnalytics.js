@@ -48,9 +48,10 @@ function performAnalysis(predData){
     const alpha =2/13
     const EMA12 =closingPrices.slice(1,13).reduce((val1,val2) => (1-alpha)*val1+alpha*val2,closingPrices[0]);
     // calculate RSI
+    const wins = [];
+    const losses = [];
     for (let price=1; price<closingPrices.length;price++){
-        const wins = [];
-        const losses = [];
+        
         if (closingPrices[price]>closingPrices[price-1]){
             wins.push(closingPrices[price]-closingPrices[price-1]);
         }

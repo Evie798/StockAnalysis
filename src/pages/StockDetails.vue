@@ -9,8 +9,10 @@ import {processData,performAnalysis} from '../JS/stockAnalytics.js'
 const route = useRoute();
 
 const ticker = route.params.ticker;
-//const model = route.query.model;
-const model = "LSTM";
+const urlParams = new URLSearchParams(window.location.search);
+
+const model = urlParams.get('model');
+
 
 
 const stockData = ref(null);
