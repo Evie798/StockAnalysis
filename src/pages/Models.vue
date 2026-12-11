@@ -30,10 +30,10 @@ onMounted(async () => {
 <template>
 <BurgerMenu/>
 <h1>Chose a Model to use</h1>
-<div v-if="models">
+<div v-if="models" class="modelContainer">
     <ul>
         <li v-for="model in models">
-            <div>
+            <div class="modelCard">
                 <h3>{{ model.name }}</h3>
                 <p>{{ model.info }}</p>
             <a  :href="'/stock/' + ticker +'?model='+model.query"> 

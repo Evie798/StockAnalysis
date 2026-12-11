@@ -215,3 +215,60 @@ a:hover {
   z-index: 1;
   padding: 20px;
 }
+.modelContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.modelCard {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.modelCard h3 {
+    margin: 0 0 15px 0;
+    text-align: center;
+    color: #333;
+}
+
+.modelCard p {
+    color: #666;
+}
+
+.modelCard a {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.modelCard a:hover {
+    background-color: var(--accent-border);
+}
+.sidenav {
+  height: 100%;
+  width: 160px;
+  position: fixed;
+  z-index: 1;
+  top: 50; /* for now*/
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  padding-top: 20px;
+}
+
+.sidenav p {
+  padding: 6px 8px 6px 16px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+}
