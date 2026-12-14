@@ -208,3 +208,4 @@ dist-ssr
 src/python/APIKEY.json
 db.env
 src/JS/test.js
+src/python/training_data/*

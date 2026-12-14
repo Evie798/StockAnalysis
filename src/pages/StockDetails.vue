@@ -19,6 +19,12 @@ const stockData = ref(null);
 const predictionResultJSON = ref(null);
 const predAnalytics = ref(null);
 
+//buttons on sidebar
+const showHistory = ref(true);
+const showPred = ref(false);
+const showRanges = ref(false);
+const showAll = ref(false);
+
 onMounted(async () => {
     if (!ticker) return;
     
@@ -57,24 +63,57 @@ onMounted(async () => {
     predAnalytics.value=performAnalysis(predictionResultJSON.value);
     console.log("Analytics:",Object.keys(predAnalytics.value));
 })
+
+function toggle(val){
+    showHistory.value = false;
+    showPred.value = false;
+    showRanges.value = false;
+    showAll.value = false;
+
+    switch (val) {
+        case 'showHistory':
+            showHistory.value = true;
+            
+            break;
+        case 'showPred':
+            showPred.value= true;
+            break;
+        case 'showRanges':
+            showRanges.value = true;
+            break;
+        case 'showAll':
+            showAll.value = true;
+            break;        
+        default:
+            break;
+    }
+    };
 </script>
 
 <template>
     <BurgerMenu/>
     <div class="sidenav">
-    <a href="#">About</a>
-    <a href="#">Services</a>
-    <a href="#">Clients</a>
-    <a href="#">Contact</a>
+        <button v-on:click="toggle('showHistory')">
+    <a>Current Prices</a>
+        </button>
+        <button v-on:click="toggle('showPred')">
+    <a>Future Prices</a>
+        </button>
+        <button v-on:click="toggle('showRanges')">
+    <a>Price Ranges</a>
+        </button>
+        <button v-on:click="toggle('showAll')">
+    <a>Combined Chart</a>
+        </button>
     </div>
 
       <StockChart
-    v-if="stockData"
+    v-if="stockData && showHistory"
     :data="stockData"
     :ticker="ticker"
   />
   <StockChart
-    v-if="predictionResultJSON"
+    v-if="predictionResultJSON && showPred"
     :data="predictionResultJSON"
     :ticker="'prediction'"
   />

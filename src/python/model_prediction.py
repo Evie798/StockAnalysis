@@ -17,6 +17,17 @@ def predict(model, data):
     """Use Models to predict the next 15 days."""
     if model == "LSTM":
         model=LSTM
+        data_arr,scaler = prepare_prediction(data)
+        result_arr = tensor(np.zeros((1,15,4)),dtype=float32)
+            
+        
+            # predict the next 15 days
+        for i in range(15): 
+            result, _, _ = model(data_arr) 
+            result_arr[0][i] = data_arr[0][-1]+result
+            data_arr = cat((data_arr,result_arr),dim=1)
+        result_arr = scaler.inverse_transform(result_arr.detach().numpy().squeeze(0))
+        return result_arr
     else:
         model = RNN     
 
@@ -26,12 +37,12 @@ def predict(model, data):
 
     # predict the next 15 days
     for i in range(15): 
-        result, _, _ = model(data_arr) 
+        result = model(data_arr) 
         result_arr[0][i] = data_arr[0][-1]+result
         data_arr = cat((data_arr,result_arr),dim=1)
     result_arr = scaler.inverse_transform(result_arr.detach().numpy().squeeze(0))    
     return result_arr 
-predict(data=data,model="LSTM")
+#predict(data=data,model="LSTM")
 
 
 

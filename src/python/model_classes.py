@@ -45,7 +45,7 @@ model2 = RNNModel(input_size=4,hidden_size=40,output_size=4)
 
 def train_model(model,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled):
     criterion = nn.MSELoss()
-    optimizer = optim.Adam(model.parameters(), lr=0.001)
+    optimizer = optim.Adam(model.parameters(), lr=0.00001)
 
 
 
