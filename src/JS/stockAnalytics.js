@@ -34,24 +34,36 @@ function processData(lastDate, predData) {
  * @returns {JSON} pairs of end results 
  */
 function performAnalysis(predData){
-    const range = {};
+    const range = [];
     const closingPrices = [];
+    const firstDate = new Date(predData[0]['date']).toLocaleDateString("en-US");
+    console.log("Date:",firstDate);
 
     Object.values(predData)
     .filter(item => item && item.date)
     .forEach(item => {
-        range[item.date] = Math.abs(item.high - item.low);
+        range.push({date:item.date, close:Math.abs(item.high - item.low)});
         closingPrices.push(item.close);
     });
-    //const SMA50 =closingPrices.slice(0,50).reduce((val1,val2) => val1+val2,0)/50;
     const SMA20 =closingPrices.slice(0,20).reduce((val1,val2) => val1+val2,0)/20;
     const alpha =2/13
-    const EMA12 =closingPrices.slice(1,13).reduce((val1,val2) => (1-alpha)*val1+alpha*val2,closingPrices[0]);
-    // calculate RSI
+    const EMA12 = [];
+    // calculate RSI and EMA
     const wins = [];
     const losses = [];
     for (let price=1; price<closingPrices.length;price++){
-        
+        // EMA Calculation
+        if (price>11){
+            EMA12.push(
+                {
+                    date:incrementDate(firstDate,price).toISOString().split("T")[0],
+                    close:closingPrices.slice(price-12,price).reduce(
+                        (val1,val2) => (1-alpha)*val1+alpha*val2,closingPrices[0])
+                    }
+                );
+        }
+
+        // RSI calculation
         if (closingPrices[price]>closingPrices[price-1]){
             wins.push(closingPrices[price]-closingPrices[price-1]);
         }

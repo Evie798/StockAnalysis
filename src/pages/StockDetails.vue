@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import StockChart from '../components/StockChart.vue'
 import BurgerMenu from '../components/BurgerMenu.vue'
+import LineChart from '../components/LineChart.vue'
 import {processData,performAnalysis} from '../JS/stockAnalytics.js'
 
 
@@ -23,6 +24,7 @@ const predAnalytics = ref(null);
 const showHistory = ref(true);
 const showPred = ref(false);
 const showRanges = ref(false);
+const showEMA12 = ref(false);
 const showAll = ref(false);
 
 onMounted(async () => {
@@ -60,14 +62,17 @@ onMounted(async () => {
         ).reverse();
             
     // perform stock Analysis
-    predAnalytics.value=performAnalysis(predictionResultJSON.value);
-    console.log("Analytics:",Object.keys(predAnalytics.value));
+    predAnalytics.value = performAnalysis(predictionResultJSON.value);
+    console.log("Analytics:",predAnalytics.value);
 })
-
+/** sidebar logic
+ * @param {string} val chooses which ref to display, sets all else to false.
+ */
 function toggle(val){
     showHistory.value = false;
     showPred.value = false;
     showRanges.value = false;
+    showEMA12.value = false;
     showAll.value = false;
 
     switch (val) {
@@ -81,6 +86,8 @@ function toggle(val){
         case 'showRanges':
             showRanges.value = true;
             break;
+        case 'showEMA12':
+            showEMA12.value = true;    
         case 'showAll':
             showAll.value = true;
             break;        
@@ -102,20 +109,33 @@ function toggle(val){
         <button v-on:click="toggle('showRanges')">
     <a>Price Ranges</a>
         </button>
-        <button v-on:click="toggle('showAll')">
-    <a>Combined Chart</a>
+        <button v-on:click="toggle('showEMA12')">
+    <a>EMA12 chart</a>
         </button>
     </div>
-
+    <!--API Stock History-->
       <StockChart
     v-if="stockData && showHistory"
     :data="stockData"
     :ticker="ticker"
   />
+  <!-- Model Prediction-->
   <StockChart
     v-if="predictionResultJSON && showPred"
     :data="predictionResultJSON"
     :ticker="'prediction'"
+  />
+  <!-- Price ranges-->
+  <LineChart
+  v-if="predAnalytics && showRanges"
+  :data="predAnalytics.range"
+  :ticker="ticker"
+  />
+  <!-- EMA12-->
+  <LineChart
+  v-if="predAnalytics && showEMA12"
+  :data="predAnalytics.EMA12"
+  :ticker="ticker"
   />
 
 

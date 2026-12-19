@@ -10,9 +10,11 @@
   },
   "dependencies": {
     "@canvasjs/vue-stockcharts": "^1.0.4",
+    "chart.js": "^4.6.3",
     "dotenv": "^18.0.10",
     "pg": "^8.23.1",
     "vue": "^3.5.44",
+    "vue-chartjs": "^5.3.7",
     "vue-router": "^5.5.1"
   },
   "devDependencies": {
