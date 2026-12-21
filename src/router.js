@@ -4,6 +4,7 @@ import Home from './pages/Home.vue';
 import Stocks from './pages/Stocks.vue';
 import StockDetails from './pages/StockDetails.vue';
 import Models from './pages/Models.vue'
+import Evaluation from './pages/Evaluation.vue'
 
 const routes = [
     {
@@ -21,6 +22,10 @@ const routes = [
     {
         path: '/models',
         component: Models
+    },
+    {
+        path: '/eval',
+        component: Evaluation
     }
 ];
 

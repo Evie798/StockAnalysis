@@ -1,6 +1,6 @@
 import http from 'node:http';
 import { createServer as createViteServer } from 'vite';
-import {getStockInfo, getPrediction} from "./pythonWrapper.js";
+import {getStockInfo, getPrediction, getPredictionEval} from "./pythonWrapper.js";
 import {pool} from '../JS/db.js';
 import { json } from 'node:stream/consumers';
 import {isClean} from './security.js'
@@ -27,6 +27,7 @@ async function startServer() {
 
         const url = new URL(req.url, 'http://localhost');
         console.log("REQUEST RECEIVED:", req.url);
+
 
         // --------------------------------
         // Backend API routes
@@ -61,6 +62,22 @@ async function startServer() {
             ));
 
             return;
+        }
+        if (url.pathname === '/eval/stock/model'){
+            console.log('EVALUATION ENDPOINT HIT');
+            const ticker = url.searchParams.get('stock');
+            const model = url.searchParams.get('model');
+            res.writeHead(200, {
+                'Content-Type': 'application/json'
+            });
+            const result = await getPredictionEval(ticker, model);
+
+            res.end(JSON.stringify(
+                result
+            ));
+
+            return;
+
         }
         
 if (url.pathname === '/db/stocklist') {
@@ -106,7 +123,7 @@ if (url.pathname === '/db/stocklist') {
     }
 }
 if (url.pathname === '/db/models') {
-    console.log("querying...");
+
     
 
     try {

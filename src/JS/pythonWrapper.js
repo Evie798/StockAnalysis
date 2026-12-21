@@ -20,4 +20,5 @@ return fetch(adress)
 /**  Access values from the PyToJs API */
 const getStockInfo = async (ticker) => {return await callAPI("http://127.0.0.1:5000/"+ticker)};
 const getPrediction = async (ticker,model) => {return await callAPI("http://127.0.0.1:5000/"+ticker+"/"+model)};
-export {getStockInfo, getPrediction};
+const getPredictionEval = async (ticker,model) => {return await callAPI("http://127.0.0.1:5000/"+"eval/"+ticker+"/"+model)};
+export {getStockInfo, getPrediction, getPredictionEval};
