@@ -87,4 +87,60 @@ function performAnalysis(predData){
     };
 }
 
-export {processData, performAnalysis};
+/** get Comparison of Stock Performance and real data
+ * @param {JSON} data gotten by API
+ * @return {JSON} results to plot
+ */
+function processEvalData(data){
+    // closing price comparison
+    
+    // extract predicted closing prices
+    const predClosingPrices = [];
+     data['prediction'].forEach(element => {
+        predClosingPrices.push(element[3]);
+    });;
+    
+    // direction testing - How often is it right about the stock going up or down?
+    const direction = [];
+
+    // extract difference of real and predicted clsing price and store in plottable array
+    const difference = [];
+    let counter = 0;
+    let previousDate=0;
+    for (let key in Object.keys(data['stock_data']['Time Series (Daily)'])){
+        key = Object.keys(data['stock_data']['Time Series (Daily)'])[key];
+        if (counter > 55){
+            break;
+        }
+        if (counter >40){
+            // append difference
+            let close = data['stock_data']['Time Series (Daily)'][key]['4. close'];
+            let closePrev = data['stock_data']['Time Series (Daily)'][previousDate]['4. close'];
+            difference.push({
+                date:key,
+                close:Math.abs(
+                    close-predClosingPrices[counter-40]
+                )
+            });
+            // append correct Direction
+            try{
+            direction.push({
+                date:key,
+                close: (close-closePrev>0&&predClosingPrices[counter-40]-predClosingPrices[counter-41]>0||close.closePrev<0&&predClosingPrices[counter-40]-predClosingPrices[counter-41]<0) ? 1 : 0
+            })
+        } catch (error) {continue;}
+        
+
+        }
+        counter += 1;
+        previousDate = key;
+        
+    }
+    return {
+        difference,
+        direction,
+    };
+
+}
+
+export {processData, performAnalysis, processEvalData};

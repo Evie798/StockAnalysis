@@ -25,7 +25,7 @@ import BurgerMenu from '../components/BurgerMenu.vue'
 <h2> What we do</h2>
 <p> a variety of AI models are made and regularly trained on recent stock data to ensure the best quality of predictions.</p>
 <h2> How to use it?</h2>
-<p> It is quite simple! Just head over to <a :href="'/stocks/'"> stocks </a> chose a stock, a model and let the prediction run.</p>
+<p> It is quite simple! Just head over to <a class="standardLink" :href="'/stocks/'"> stocks </a> chose a stock, a model and let the prediction run.</p>
 </div>
 
     

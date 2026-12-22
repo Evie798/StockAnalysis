@@ -8,19 +8,88 @@ from datetime import date
 
 #list of stock tickers to train on
 tickers = [
-    "AAPL", "MSFT", "NVDA", "GOOGL", "AMZN",
-    "META", "TSLA", "AVGO", "ORCL", "CRM",
-    "AMD", "INTC", "QCOM", "IBM", "ADBE",
-    "JPM", "BAC", "GS", "MS", "WFC",
-    "V", "MA", "AXP", "BLK", "C",
-    "LLY", "JNJ", "UNH", "ABBV", "MRK",
-    "PFE", "AMGN", "ISRG",
-    "WMT", "COST", "HD", "MCD", "NKE",
-    "KO", "PEP", "PG", "DIS", "NFLX",
-    "XOM", "CVX", "CAT", "GE", "HON",
-    "BA", "RTX", "TMUS", "VZ", "T",
-    "PLTR", "UBER", "ABNB", "SPY", "QQQ"
+    # Mega-cap technology
+    "AAPL", "MSFT", "NVDA", "GOOGL", "GOOG", "AMZN",
+    "META", "TSLA", "AVGO", "ORCL", "CRM", "AMD",
+    "INTC", "QCOM", "IBM", "ADBE", "NOW", "CSCO",
+    "ACN", "INTU", "AMAT", "MU", "LRCX", "KLAC",
+    "SNPS", "CDNS", "ADI", "TXN", "MRVL", "NXPI",
+    "ANET", "DELL", "HPQ", "HPE", "SMCI", "PANW",
+    "CRWD", "FTNT", "ZS", "NET", "DDOG", "MDB",
+    "SNOW", "PLTR", "PATH", "TEAM", "WDAY", "ADSK",
+    "ROP", "FICO", "MSI", "APH", "TEL", "GLW",
+
+    # Internet, software & digital platforms
+    "UBER", "ABNB", "BKNG", "DASH", "SHOP", "MELI",
+    "SE", "PINS", "SNAP", "RDDT", "MTCH", "BMBL",
+    "TTD", "ROKU", "SPOT", "NFLX", "DIS", "PARA",
+    "WBD", "LYV", "EA", "TTWO", "RBLX", "U",
+    "COIN", "HOOD", "SOFI", "AFRM", "PYPL", "XYZ",
+
+    # Financials & banks
+    "JPM", "BAC", "GS", "MS", "WFC", "V",
+    "MA", "AXP", "BLK", "C", "SCHW", "USB",
+    "PNC", "TFC", "COF", "DFS", "SYF", "BK",
+    "STT", "NTRS", "CME", "ICE", "SPGI", "MCO",
+    "MSCI", "CBOE", "AON", "MMC", "AJG", "PGR",
+    "ALL", "TRV", "CB", "MET", "PRU", "AIG",
+    "KKR", "BX", "APO", "ARES", "OWL", "RJF",
+
+    # Healthcare & pharmaceuticals
+    "LLY", "JNJ", "UNH", "ABBV", "MRK", "PFE",
+    "AMGN", "ISRG", "GILD", "BMY", "REGN", "VRTX",
+    "MDT", "SYK", "BSX", "ABT", "TMO", "DHR",
+    "EW", "ZTS", "CI", "ELV", "HUM", "CVS",
+    "MCK", "COR", "CAH", "HCA", "IQV", "DXCM",
+    "IDXX", "ALGN", "RMD", "BIIB", "MRNA", "BNTX",
+    "GEHC", "HOLX", "WAT", "ILMN", "TECH", "RVTY",
+
+    # Consumer discretionary & retail
+    "WMT", "COST", "HD", "LOW", "MCD", "NKE",
+    "SBUX", "TGT", "TJX", "ROST", "LULU", "DECK",
+    "ONON", "EL", "ULTA", "AZO", "ORLY", "TSCO",
+    "F", "GM", "TM", "HMC", "RACE", "PHM",
+    "DHI", "LEN", "NVR", "NKE", "MAR", "HLT",
+    "RCL", "CCL", "NCLH", "EXPE", "CHWY", "EBAY",
+    "ETSY", "CPNG", "CVNA", "KMX", "GPC", "BBY",
+
+    # Consumer staples & food
+    "KO", "PEP", "PG", "CL", "KMB", "GIS",
+    "K", "CAG", "CPB", "HSY", "MDLZ", "MNST",
+    "KDP", "STZ", "TAP", "KHC", "SJM", "HRL",
+    "TSN", "ADM", "BG", "ELF", "CHD", "KR",
+    "SYY", "USFD", "DG", "DLTR", "ACI",
+
+    # Energy, oil & gas
+    "XOM", "CVX", "COP", "EOG", "OXY", "SLB",
+    "HAL", "BKR", "PSX", "VLO", "MPC", "FANG",
+    "DVN", "APA", "EQT", "CTRA", "HES", "KMI",
+    "WMB", "OKE", "ET", "EPD", "MPLX", "LNG",
+    "FSLR", "ENPH", "SEDG", "RUN", "CEG", "VST",
+    "NRG", "AES", "NEE", "DUK", "SO", "AEP",
+    "EXC", "XEL", "ED", "D", "PCG", "CCJ",
+
+    # Industrials, aerospace & defense
+    "CAT", "GE", "HON", "BA", "RTX", "LMT",
+    "NOC", "GD", "LHX", "TDG", "HWM", "TXT",
+    "DE", "ETN", "EMR", "PH", "ITW", "ROK",
+    "CARR", "OTIS", "IR", "CMI", "PCAR", "URI",
+    "FAST", "GWW", "JCI", "AME", "XYL", "WM",
+    "RSG", "UPS", "FDX", "UNP", "CSX", "NSC",
+    "DAL", "UAL", "AAL", "LUV", "JBLU",
+
+    # Telecom & infrastructure
+    "TMUS", "VZ", "T", "CHTR", "CMCSA",
+    "AMT", "CCI", "SBAC", "EQIX", "DLR",
+    "IRM", "VICI", "PLD", "PSA", "O",
+
+    # Materials, chemicals & mining
+    "LIN", "APD", "SHW", "ECL", "NEM", "GOLD",
+    "FCX", "SCCO", "AA", "NUE", "STLD", "CLF",
+    "X", "MOS", "CF", "CTVA", "DOW", "DD",
+    "PPG", "RPM", "IFF", "ALB", "MP",
 ]
+
 
 # get a random dataset
 ticker = choice(tickers)

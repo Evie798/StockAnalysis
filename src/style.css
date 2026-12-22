@@ -272,3 +272,10 @@ a:hover {
   color: #818181;
   display: block;
 }
+.standardLink {
+  padding: 6px 8px 6px 16px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #cc7676;
+  display: block;
+}
