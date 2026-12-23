@@ -142,5 +142,38 @@ function processEvalData(data){
     };
 
 }
+/** combine historic and predicted Data into a large singular plottable array for analysis
+ * @param {JSON} Data the full data from the API
+ * @return {JSON} plottable Array of JSON's, historic data and predicted 
+ */
+function combineData(Data){
+    
+    // process the prediction
+    const lastDate = Object.keys(Data["stock_data"]["Time Series (Daily)"]).sort().at(-1);
+    const predicted_array = processData(lastDate, Data['prediction']);
 
-export {processData, performAnalysis, processEvalData};
+    // get stock data to JSON
+    const timeSeries = Data["stock_data"]["Time Series (Daily)"];
+
+
+        const historic_array = Object.entries(timeSeries).map(
+            ([date, values]) => ({
+                date,
+                open: Number(values["1. open"]),
+                high: Number(values["2. high"]),
+                low: Number(values["3. low"]),
+                close: Number(values["4. close"]),
+                volume: Number(values["5. volume"])
+            })
+        );
+        // combine it with the predicted Data
+        const result_array = historic_array.concat(predicted_array);
+        return {
+            history:historic_array,
+            prediction:predicted_array,
+            both:result_array,
+        }
+
+}
+
+export {processData, performAnalysis, processEvalData, combineData};

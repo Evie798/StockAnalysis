@@ -4,7 +4,8 @@ import { useRoute } from 'vue-router';
 import StockChart from '../components/StockChart.vue'
 import BurgerMenu from '../components/BurgerMenu.vue'
 import LineChart from '../components/LineChart.vue'
-import {processData,performAnalysis} from '../JS/stockAnalytics.js'
+import Sidebar from '../components/Sidebar.vue'
+import {processData,performAnalysis, combineData} from '../JS/stockAnalytics.js'
 
 
 const route = useRoute();
@@ -17,7 +18,6 @@ const model = urlParams.get('model');
 
 
 const stockData = ref(null);
-const predictionResultJSON = ref(null);
 const predAnalytics = ref(null);
 
 //buttons on sidebar
@@ -42,28 +42,14 @@ onMounted(async () => {
     
     // get prediction and convert to JSON
     const predictionResult = await responsePrediction.json();
-    console.log("The prediction:",predictionResult) //logging and testing for now
-    const lastDate = Object.keys(predictionResult["stock_data"]["Time Series (Daily)"]).sort().at(-1);
-    predictionResultJSON.value = processData(lastDate,predictionResult["prediction"]);
-    console.log("JSON pred:", predictionResultJSON.value);
-
-    // get stock data to JSON
-    const timeSeries = predictionResult["stock_data"]["Time Series (Daily)"];
-
-        stockData.value = Object.entries(timeSeries).map(
-            ([date, values]) => ({
-                date,
-                open: Number(values["1. open"]),
-                high: Number(values["2. high"]),
-                low: Number(values["3. low"]),
-                close: Number(values["4. close"]),
-                volume: Number(values["5. volume"])
-            })
-        ).reverse();
+    console.log("response:",predictionResult);
+    
+    // make large Array
+    stockData.value=combineData(predictionResult);
+    console.log(stockData.value);
             
     // perform stock Analysis
-    predAnalytics.value = performAnalysis(predictionResultJSON.value);
-    console.log("Analytics:",predAnalytics.value);
+    predAnalytics.value = performAnalysis(stockData.value.both);
 })
 /** sidebar logic
  * @param {string} val chooses which ref to display, sets all else to false.
@@ -87,7 +73,8 @@ function toggle(val){
             showRanges.value = true;
             break;
         case 'showEMA12':
-            showEMA12.value = true;    
+            showEMA12.value = true; 
+            break;   
         case 'showAll':
             showAll.value = true;
             break;        
@@ -99,30 +86,17 @@ function toggle(val){
 
 <template>
     <BurgerMenu/>
-    <div class="sidenav">
-        <button v-on:click="toggle('showHistory')">
-    <a>Current Prices</a>
-        </button>
-        <button v-on:click="toggle('showPred')">
-    <a>Future Prices</a>
-        </button>
-        <button v-on:click="toggle('showRanges')">
-    <a>Price Ranges</a>
-        </button>
-        <button v-on:click="toggle('showEMA12')">
-    <a>EMA12 chart</a>
-        </button>
-    </div>
+    <Sidebar @toggle="toggle"/>
     <!--API Stock History-->
       <StockChart
     v-if="stockData && showHistory"
-    :data="stockData"
+    :data="stockData.both"
     :ticker="ticker"
   />
   <!-- Model Prediction-->
   <StockChart
-    v-if="predictionResultJSON && showPred"
-    :data="predictionResultJSON"
+    v-if="stockData && showPred"
+    :data="stockData.prediction"
     :ticker="'prediction'"
   />
   <!-- Price ranges-->
