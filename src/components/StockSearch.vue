@@ -1,18 +1,27 @@
 <script setup>
 import {ref, onMounted} from 'vue'
+import {useRoute} from 'vue-router'
 
+// get dir value: decides whether to go to Evaluation or StockDetails
+const route = useRoute();
+const dir = route.query.dir;
+
+// get query for SQL 
 const query= ref(null); 
 query.value = "";
+
+// ref to store DB query in
 const stocks = ref(null);
+
+// get Data from DB
 onMounted(async () => {
-    console.log("requesting data from DB"); // call regular stock data
+    console.log("requesting data from DB");
     
 
     
     // calling the Database for a list of all trained on stocks
     const responseDB = await fetch(
-        `/db/stocklist?query=${encodeURIComponent(query.value)}`
-        
+        `/db/stocklist?query=${encodeURIComponent(query.value)}`   
     );
     if (!responseDB.ok) {
             throw new Error(`HTTP error: ${responseDB.status}`);
@@ -20,6 +29,9 @@ onMounted(async () => {
     stocks.value = await responseDB.json();
     
 });
+    /**
+     * update DB search based on query in search bar
+     */
     async function searchDB(){
     const responseDB = await fetch(
         `/db/stocklist?query=${encodeURIComponent(query.value)}`
@@ -41,7 +53,7 @@ onMounted(async () => {
 
     <ul>
         <li v-for="stock in stocks"">
-            <a class="stockLink" :href="'/models?stock=' + stock.ticker"> 
+            <a class="stockLink" :href="'/models?stock=' + stock.ticker +'&dir=' + dir"> 
                 {{ stock.company_name }}
             
             <img class="icon" :src="'https://logoapi.sh/ticker/' + stock.ticker + '.svg'"></img></a>

@@ -3,9 +3,15 @@ import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router';
 import BurgerMenu from '../components/BurgerMenu.vue'
 
-
+// get Data to pass on
 const route = useRoute();
 const ticker = route.query.stock;
+const dir = route.query.dir;
+
+// decide on forwarding path using dir value
+const path = (dir === 'eval' ? '/eval/?ticker=' + ticker + '&model=' : '/stock/' + ticker +'?model=');
+
+// get models from DB
 const models = ref(null);
 onMounted(async () => {
     console.log("requesting data from DB"); // call DB
@@ -36,7 +42,7 @@ onMounted(async () => {
             <div class="modelCard">
                 <h3>{{ model.name }}</h3>
                 <p>{{ model.info }}</p>
-            <a  :href="'/stock/' + ticker +'?model='+model.query"> 
+            <a  :href="path+model.query"> 
                 use 
             </a>
             </div>

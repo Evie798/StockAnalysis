@@ -11,6 +11,6 @@ const displayNavbar = () => {displayNav.value=!displayNav.value};
 <div v-if="displayNav" class="topnav">
   <a class="topnavElem" v-bind:href="'/'">Home</a>
   <a class="topnavElem" v-bind:href="'/stocks/'">Stocks</a>
-  <a class="topnavElem">Contact</a>
+  <a class="topnavElem" v-bind:href="'/stocks/?dir=eval'">Evaluation</a>
 </div>
 </template>
