@@ -279,3 +279,10 @@ a:hover {
   color: #cc7676;
   display: block;
 }
+input[type="checkbox"] {
+    position: relative;
+    z-index: 9999;
+    pointer-events: auto;
+    margin-left: 200px;
+    margin-top: 50px;
+}

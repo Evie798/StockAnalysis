@@ -14,11 +14,13 @@ const ticker = route.params.ticker;
 const urlParams = new URLSearchParams(window.location.search);
 
 const model = urlParams.get('model');
-
+const checked = ref(false);
 
 
 const stockData = ref(null);
+const predData = ref(null);
 const predAnalytics = ref(null);
+const plotted_arrays= ref(null);
 
 //buttons on sidebar
 const showHistory = ref(true);
@@ -50,7 +52,30 @@ onMounted(async () => {
             
     // perform stock Analysis
     predAnalytics.value = performAnalysis(stockData.value.both);
+
+    plotted_arrays.value={
+        prices:{
+        pred:stockData.value.prediction,
+        both:stockData.value.both,},
+        analytics:{
+        pred: performAnalysis(stockData.value.prediction),
+        both: performAnalysis(stockData.value.both)}
+    };
+    predData.value = plotted_arrays.value.prices.pred;
 })
+/** switch the plotted array between both and predicted 
+ * @param {bool} checked the checkbox value
+*/
+function setArray(checked){
+    if (checked){
+        predData.value=plotted_arrays.value.prices.both;
+        predAnalytics.value=plotted_arrays.value.analytics.both;
+    }
+    else{
+        predData.value=plotted_arrays.value.prices.pred;
+        predAnalytics.value=plotted_arrays.value.analytics.pred;
+    }
+}
 /** sidebar logic
  * @param {string} val chooses which ref to display, sets all else to false.
  */
@@ -90,13 +115,13 @@ function toggle(val){
     <!--API Stock History-->
       <StockChart
     v-if="stockData && showHistory"
-    :data="stockData.both"
+    :data="stockData.history"
     :ticker="ticker"
   />
   <!-- Model Prediction-->
   <StockChart
     v-if="stockData && showPred"
-    :data="stockData.prediction"
+    :data="predData"
     :ticker="'prediction'"
   />
   <!-- Price ranges-->
@@ -112,5 +137,7 @@ function toggle(val){
   :ticker="ticker"
   />
 
+  <input v-model="checked" type="checkbox" name="check" @change="setArray(checked)"/>
+  <label for="check">add historic data to Analysis</label>
 
 </template>
