@@ -2,8 +2,8 @@ import model_classes as models
 import stockAPI
 import DataPrep
 import json
-from random import choice
-from torch import load,save
+from random import sample
+from torch import load,save,cat
 from datetime import date
 
 #list of stock tickers to train on
@@ -91,30 +91,62 @@ tickers = [
 ]
 
 
-# get a random dataset
-ticker = choice(tickers)
-req = stockAPI.ApiRequest("TIME_SERIES_DAILY", ticker)
-data = req.call()
-if not data:
-    raise ValueError("ERROR: No data recieved from API")
+# sample 10 random tickers
+all_X_train = []
+all_Y_train = []
+all_X_val = []
+all_Y_val = []
 
-# store training data in file
-with open("./training_data/"+ticker+"_"+str(date.today())+".json","w") as file:
-    json.dump(data, file, indent=4)
+for ticker in sample(tickers, 10):
+    print("sampling ",ticker,"...")
 
-# standardize the data
-X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled = DataPrep.prepare_data(data)
+    # gather data for tickers
+    req = stockAPI.ApiRequest("TIME_SERIES_DAILY", ticker)
+    data = req.call()
+
+
+    if not data:
+        print("no data recieved for ",ticker)
+        continue
+    
+     # store training data in file
+    with open("./training_data/"+ticker+"_"+str(date.today())+".json","w") as file:
+        json.dump(data, file, indent=4)
+
+    # standardize the data
+    try:
+        X_train, X_val, Y_train, Y_val = DataPrep.prepare_data(data)
+    except (KeyError, ValueError):
+        continue
+
+    all_X_train.append(X_train)
+    all_Y_train.append(Y_train)
+
+    all_X_val.append(X_val)
+    all_Y_val.append(Y_val)
+
+# gather the training data into single batch
+X_train_scaled = cat(all_X_train, dim=0)
+Y_train_scaled = cat(all_Y_train, dim=0)
+
+X_val_scaled = cat(all_X_val, dim=0)
+Y_val_scaled = cat(all_Y_val, dim=0)
 
 # load both models
-LSTM = models.model
+LSTM = models.modelLSTM
 LSTM.load_state_dict(load("models/LSTM.pt", weights_only=True))
-RNN = models.model2
+RNN = models.modelRNN
 RNN.load_state_dict(load("models/RNN.pt", weights_only=True))
+CNN = models.modelCNN
+CNN.load_state_dict(load("models/CNN.pt",weights_only=True))
 
 # train and save on random dataset of today
 print("Training LSTM...")
 models.train_model(LSTM,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled)
-save(LSTM.state_dict(),"LSTM.pt")
+save(LSTM.state_dict(),"models/LSTM.pt")
 print("Training RNN...")
 models.train_model(RNN,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled)
-save(RNN.state_dict(),"RNN.pt")
+save(RNN.state_dict(),"models/RNN.pt")
+print("Training CNN...")
+models.train_model(CNN,X_train_scaled.unsqueeze(1),X_val_scaled.unsqueeze(1),Y_train_scaled,Y_val_scaled)
+save(CNN.state_dict(),"models/CNN.pt")

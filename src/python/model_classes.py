@@ -1,10 +1,27 @@
 import numpy as np
-from torch import nn, no_grad,optim, zeros
+from torch import nn, no_grad,optim, zeros, flatten
 from sklearn.preprocessing import StandardScaler
 
   
 
+class CNNModel(nn.Module):
+    def __init__(self):
+        super(CNNModel, self).__init__()
+        self.conv1 = nn.Conv2d(1, 16, kernel_size=(3, 2))
+        self.conv2 = nn.Conv2d(16, 32, kernel_size=(2, 1))
+        self.pool = nn.MaxPool2d(kernel_size=(2, 1))
+        self.fc1 = nn.Linear(32*4*3, 120)
+        self.fc2 = nn.Linear(120, 84)
+        self.fc3 = nn.Linear(84, 4)
 
+    def forward(self, x):
+        x = self.pool(nn.functional.relu(self.conv1(x)))
+        x = self.pool(nn.functional.relu(self.conv2(x)))
+        x = flatten(x, start_dim=1)
+        x = nn.functional.relu(self.fc1(x))
+        x = nn.functional.relu(self.fc2(x))
+        x = self.fc3(x)
+        return x
 class LSTMModel(nn.Module):
     def __init__(self, input_dim, hidden_dim, layer_dim, output_dim):
         super(LSTMModel, self).__init__()
@@ -39,12 +56,14 @@ class RNNModel(nn.Module):
         return out
 
 # training left here for now
-model = LSTMModel(input_dim=4, hidden_dim=100, layer_dim=5, output_dim=4)
-model2 = RNNModel(input_size=4,hidden_size=40,output_size=4)
+modelLSTM = LSTMModel(input_dim=4, hidden_dim=100, layer_dim=5, output_dim=4)
+modelRNN = RNNModel(input_size=4,hidden_size=40,output_size=4)
+modelCNN = CNNModel()
 
-def train_model(model,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled):
+def train_model(model,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled,lr=0.0001):
+    """Train a model using MS loss."""
     criterion = nn.MSELoss()
-    optimizer = optim.Adam(model.parameters(), lr=0.00001)
+    optimizer = optim.Adam(model.parameters(), lr=lr)
 
 
 

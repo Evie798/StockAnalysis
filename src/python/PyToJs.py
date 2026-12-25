@@ -18,6 +18,8 @@ def home(ticker:str):
     print("calling API for "+ticker+"...")
 #    return jsonify(Request.call())
     return data # TODO: remove when done
+
+
 @app.route("/<string:ticker>/<string:model>",methods=["GET"])
 def call_model(ticker:str,model:str):
     """Call a Model of choice to get its prediction for the next days.
@@ -33,6 +35,8 @@ def call_model(ticker:str,model:str):
         "stock_data": data,
         "prediction": prediction
     }) # merging two APIreq files to save a call
+
+
 @app.route("/eval/<string:ticker>/<string:model>",methods=["GET"])
 def get_evaluation(ticker,model:str):
     """Call model on the first 40 days of data, also get real data of the last 20 days"""

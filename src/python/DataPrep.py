@@ -41,7 +41,7 @@ def prepare_data(json):
     input_scaler = StandardScaler()
     target_scaler = StandardScaler()
 
-    # sliding window 20 days
+    # sliding window 20 days, shape 20 previous days predict change to tmmrw in the next
     daycount=0
     trainX = np.zeros((max(0,len(keys)-20),20,4))
     trainY = np.zeros((max(0,len(keys)-20),4))
