@@ -73,7 +73,7 @@ def predict(model:str, data:json, eval=False):
 
 
 #debugging TODO: remove
-#predict(data=data,model="CNN")
+predict(data=data,model="CNN")
 
 
 

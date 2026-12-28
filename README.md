@@ -8,12 +8,12 @@ to run, install all rquired modules and type
 npm start
 ```
 
-to run the server, and 
+to run the server from the root of the directory, and 
 
 ```bash
 python PyToJS.py
 ```
-Alterntively, you can run start_all.bat to do it in windows.
+Alterntively, you can run start_all.bat to do it (in windows).
 # getting an API 
 get an API key from alphavantage.co and create the file:
 ```json 
@@ -22,4 +22,4 @@ get an API key from alphavantage.co and create the file:
 , this should be stored in src/python
 
 # adding Postgres
-install Postgress and create a .env file inside your main folder. call it "db.env"
+open the file db.env.example in the main folder, add your login credientials and save it as "db.env"

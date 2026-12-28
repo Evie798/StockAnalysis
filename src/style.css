@@ -57,16 +57,7 @@ li {
   margin-bottom: 12px;
 }
 
-a {
-  display: block;
-  padding: 16px 20px;
-  color: var(--text-h);
-  text-decoration: none;
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  transition: all 0.2s ease;
-}
+
 
 a:hover {
   color: var(--accent);
@@ -159,8 +150,13 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  box-sizing: border-box;
+  padding: 16px 20px;
+  color: var(--text-h);
+  text-decoration: none;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.2s ease;
 }
 
 .icon {
@@ -273,11 +269,28 @@ a:hover {
   display: block;
 }
 .standardLink {
-  padding: 6px 8px 6px 16px;
-  text-decoration: none;
-  font-size: 25px;
+  display: inline;
+  padding: 0;
+  margin: 0;
+
   color: #cc7676;
-  display: block;
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  font-size: 16px;
+  text-decoration: underline;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.standardLink:hover {
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  text-decoration: underline;
 }
 input[type="checkbox"] {
     position: relative;

@@ -37,7 +37,7 @@ function performAnalysis(predData){
     const range = [];
     const closingPrices = [];
     const firstDate = new Date(predData[0]['date']).toLocaleDateString("en-US");
-    console.log("Date:",firstDate);
+
 
     Object.values(predData)
     .filter(item => item && item.date)
@@ -109,6 +109,7 @@ function processEvalData(data){
     let previousDate=0;
     for (let key in Object.keys(data['stock_data']['Time Series (Daily)'])){
         key = Object.keys(data['stock_data']['Time Series (Daily)'])[key];
+        // we are looking for dates between 40 and 55 for prediction to compare it with real data
         if (counter > 55){
             break;
         }
@@ -123,10 +124,11 @@ function processEvalData(data){
                 )
             });
             // append correct Direction
+            // if pred and real says: go up, give a 1, else 0
             try{
             direction.push({
                 date:key,
-                close: (close-closePrev>0&&predClosingPrices[counter-40]-predClosingPrices[counter-41]>0||close.closePrev<0&&predClosingPrices[counter-40]-predClosingPrices[counter-41]<0) ? 1 : 0
+                close: (close-closePrev>=0&&predClosingPrices[counter-40]-predClosingPrices[counter-41]>=0||close.closePrev<0&&predClosingPrices[counter-40]-predClosingPrices[counter-41]<0) ? 1 : 0
             })
         } catch (error) {continue;}
         

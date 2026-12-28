@@ -48,7 +48,7 @@ onMounted(async () => {
     
     // make large Array
     stockData.value=combineData(predictionResult);
-    console.log(stockData.value);
+    console.log("massive array:",stockData.value);
             
     // perform stock Analysis
     predAnalytics.value = performAnalysis(stockData.value.both);
