@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, withDirectives } from 'vue';
 import { useRoute } from 'vue-router';
 import StockChart from '../components/StockChart.vue'
 import BurgerMenu from '../components/BurgerMenu.vue'
@@ -113,25 +113,25 @@ function toggle(val){
     <BurgerMenu/>
     <Sidebar @toggle="toggle"/>
     <!--API Stock History-->
-      <StockChart
+      <StockChart class="StockChart"
     v-if="stockData && showHistory"
     :data="stockData.history"
     :ticker="ticker"
   />
   <!-- Model Prediction-->
-  <StockChart
+  <StockChart class="StockChart"
     v-if="stockData && showPred"
     :data="predData"
     :ticker="'prediction'"
   />
   <!-- Price ranges-->
-  <LineChart
+  <LineChart class="StockChart"
   v-if="predAnalytics && showRanges"
   :data="predAnalytics.range"
   :ticker="ticker"
   />
   <!-- EMA12-->
-  <LineChart
+  <LineChart class="StockChart"
   v-if="predAnalytics && showEMA12"
   :data="predAnalytics.EMA12"
   :ticker="ticker"

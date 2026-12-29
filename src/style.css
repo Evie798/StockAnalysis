@@ -99,10 +99,16 @@ a:hover {
 }
 
 .topnavElem {
-  color: var(--accent);
-  width: auto;
-  height: auto;
-  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  color: var(--text-h);
+  text-decoration: none;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.2s ease;
 }
 
 .topnavElem:hover {
@@ -139,7 +145,7 @@ a:hover {
   transform: translateX(100%);
 }
 
-.Stockchart{
+.StockChart{
     width: 90%;
     max-width: 1000px;
     height: 350px;
@@ -297,5 +303,5 @@ input[type="checkbox"] {
     z-index: 9999;
     pointer-events: auto;
     margin-left: 200px;
-    margin-top: 50px;
+    margin-top: 80px;
 }

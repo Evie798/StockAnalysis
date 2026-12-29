@@ -31,8 +31,9 @@ def prepare_prediction(data,eval=False):
 
     return data_scaled,scaler
 
-def prepare_data(json):
+def prepare_data(json,decision=False):
     """Prepare the inputs and outputs for evaluation of model training.
+    @param decision chooses whether the model should regress or chose if it goes up or down
     @return scaled input train/val, scaled target train/val,
     """
     keys = list(json["Time Series (Daily)"].keys())
@@ -50,7 +51,12 @@ def prepare_data(json):
     
         vector = list(json["Time Series (Daily)"][key].values())[0:4]
         if daycount >= 20:
-            trainY[daycount-20] = np.array(vector,dtype=float) - np.array(sliding_window[-1],dtype=float)
+            if not decision:
+                trainY[daycount-20] = np.array(vector,dtype=float) - np.array(sliding_window[-1],dtype=float)
+            else:
+                # create mask to train with
+                trainY[daycount-20] = np.array(np.array(vector,dtype=float) > np.array(sliding_window[-1],dtype=float),dtype=int)  
+                print(trainY)  # debug
             trainX[daycount-20] = sliding_window
             sliding_window.append(vector)
             sliding_window = sliding_window[1:21]
@@ -61,7 +67,7 @@ def prepare_data(json):
         daycount += 1    
       
 
-
+    # turn data into tensors for torch
     trainX = tensor(trainX, dtype=float32)
     trainY = tensor(trainY, dtype=float32)   
     #splitting into training and validation sets
@@ -91,12 +97,14 @@ def prepare_data(json):
     
     Y_val_scaled = target_scaler.transform(Y_val)
 
-    # conversion back to tensor
+    # conversion back to tensor (scaler returns numpy)
     X_train_scaled = tensor(X_train_scaled, dtype=float32)
     X_val_scaled = tensor(X_val_scaled, dtype=float32)
     Y_train_scaled = tensor(Y_train_scaled, dtype=float32)
     Y_val_scaled = tensor(Y_val_scaled, dtype=float32)
 
-    # return data plus a scler for evaluation
-    return X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled
+    # return data for evaluation
+    if not decision:
+        return X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled
+    return X_train_scaled,X_val,Y_train_scaled,Y_val
 
