@@ -56,7 +56,6 @@ def prepare_data(json,decision=False):
             else:
                 # create mask to train with
                 trainY[daycount-20] = np.array(np.array(vector,dtype=float) > np.array(sliding_window[-1],dtype=float),dtype=int)  
-                print(trainY)  # debug
             trainX[daycount-20] = sliding_window
             sliding_window.append(vector)
             sliding_window = sliding_window[1:21]
@@ -69,7 +68,8 @@ def prepare_data(json,decision=False):
 
     # turn data into tensors for torch
     trainX = tensor(trainX, dtype=float32)
-    trainY = tensor(trainY, dtype=float32)   
+    trainY = tensor(trainY, dtype=float32)  
+ 
     #splitting into training and validation sets
     split = int(len(trainX) * 0.8)
 
@@ -106,5 +106,5 @@ def prepare_data(json,decision=False):
     # return data for evaluation
     if not decision:
         return X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled
-    return X_train_scaled,X_val,Y_train_scaled,Y_val
+    return X_train_scaled,X_val_scaled,Y_train,Y_val
 

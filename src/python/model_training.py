@@ -97,6 +97,12 @@ all_Y_train = []
 all_X_val = []
 all_Y_val = []
 
+# deciders
+all_X_train_dec = []
+all_Y_train_dec = []
+all_X_val_dec = []
+all_Y_val_dec = []
+
 for ticker in sample(tickers, 10):
     print("sampling ",ticker,"...")
 
@@ -115,15 +121,25 @@ for ticker in sample(tickers, 10):
 
     # standardize the data
     try:
+        # get regression data
         X_train, X_val, Y_train, Y_val = DataPrep.prepare_data(data)
+        # get decision data
+        X_train_dec,X_val_dec,Y_train_dec,Y_val_dec = DataPrep.prepare_data(data, True)
     except (KeyError, ValueError):
         continue
-
+    # fill regression arrays
     all_X_train.append(X_train)
     all_Y_train.append(Y_train)
 
     all_X_val.append(X_val)
     all_Y_val.append(Y_val)
+
+    #fill decision arrays
+    all_X_train_dec.append(X_train_dec)
+    all_Y_train_dec.append(Y_train_dec)
+    
+    all_X_val_dec.append(X_val_dec)
+    all_Y_val_dec.append(Y_val_dec)
 
 # gather the training data into single batch
 X_train_scaled = cat(all_X_train, dim=0)
@@ -132,6 +148,12 @@ Y_train_scaled = cat(all_Y_train, dim=0)
 X_val_scaled = cat(all_X_val, dim=0)
 Y_val_scaled = cat(all_Y_val, dim=0)
 
+X_train_scaled_dec = cat(all_X_train_dec, dim=0)
+Y_train_scaled_dec = cat(all_Y_train_dec, dim=0)
+
+X_val_scaled_dec = cat(all_X_val_dec, dim=0)
+Y_val_scaled_dec = cat(all_Y_val_dec, dim=0)
+
 # load both models
 LSTM = models.modelLSTM
 LSTM.load_state_dict(load("models/LSTM.pt", weights_only=True))
@@ -139,14 +161,23 @@ RNN = models.modelRNN
 RNN.load_state_dict(load("models/RNN.pt", weights_only=True))
 CNN = models.modelCNN
 CNN.load_state_dict(load("models/CNN.pt",weights_only=True))
+CNN_decider = models.modelCNN
+CNN_decider.load_state_dict(load("models/CNN_decider.pt",weights_only=True))
 
 # train and save on random dataset of today
 print("Training LSTM...")
 models.train_model(LSTM,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled)
 save(LSTM.state_dict(),"models/LSTM.pt")
+
 print("Training RNN...")
 models.train_model(RNN,X_train_scaled,X_val_scaled,Y_train_scaled,Y_val_scaled)
 save(RNN.state_dict(),"models/RNN.pt")
+
 print("Training CNN...")
 models.train_model(CNN,X_train_scaled.unsqueeze(1),X_val_scaled.unsqueeze(1),Y_train_scaled,Y_val_scaled)
 save(CNN.state_dict(),"models/CNN.pt")
+
+# Todo add BCE training to train function
+print("Training CNN decider...")
+models.train_model(CNN_decider,X_train_scaled_dec.unsqueeze(1),X_val_scaled_dec.unsqueeze(1),Y_train_scaled_dec,Y_val_scaled_dec)
+save(CNN_decider.state_dict(),"models/CNN_decider.pt")

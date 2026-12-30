@@ -14,7 +14,7 @@ for path in listdir("./training_data"):
 
     # prepare training data    
     try:
-        X_train,X_val,Y_train,Y_val = prepare_data(data)
+        X_train,X_val,Y_train,Y_val = prepare_data(data,True)
     except KeyError:
         print(path)
         continue    
@@ -28,4 +28,4 @@ for path in listdir("./training_data"):
     train_model(modelCNN,X_train,X_val,Y_train,Y_val)
 
 # save result
-save(modelCNN.state_dict(),"CNN.pt")
+save(modelCNN.state_dict(),"CNN_decider.pt")
