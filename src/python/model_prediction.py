@@ -11,6 +11,8 @@ RNN = models.modelRNN
 RNN.load_state_dict(load("models/RNN.pt", weights_only=True))
 CNN = models.modelCNN
 CNN.load_state_dict(load("models/CNN.pt", weights_only=True))
+CNN_dec = models.modelCNN
+CNN_dec.load_state_dict(load("models/CNN_decider.pt",weights_only=True))
 
 # test and debug data TODO: remove
 with open("test_data.json", "r") as file:
@@ -50,7 +52,7 @@ def predict(model:str, data:json, eval=False):
             data_arr = cat((data_arr,result_arr),dim=1)
         result_arr = scaler.inverse_transform(result_arr.detach().numpy().squeeze(0))    
         return result_arr
-    else:
+    elif model == "CNN":
         model = CNN
         # transform array to make it fit in the model
         data_arr = data_arr[:, -20:, :]
@@ -68,12 +70,20 @@ def predict(model:str, data:json, eval=False):
             data_arr = window[-20:, :].unsqueeze(0).unsqueeze(0)
         result_arr = scaler.inverse_transform(result_arr.detach().numpy().squeeze(0))    
         return result_arr
+    else:
+        model = CNN_dec
+        # transform array to make it fit in the model
+        data_arr = data_arr[:, -20:, :]
+        data_arr = data_arr.unsqueeze(1)
+        # no for loop as its a decider and the regression stuff is too bad
+        result = model(data_arr)
+        return result.detach().numpy()
 
 
 
 
 #debugging TODO: remove
-predict(data=data,model="CNN")
+#predict(data=data,model="CNN_dec")
 
 
 

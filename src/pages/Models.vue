@@ -42,9 +42,10 @@ onMounted(async () => {
             <div class="modelCard">
                 <h3>{{ model.name }}</h3>
                 <p>{{ model.info }}</p>
-            <a  :href="path+model.query"> 
+            <a v-if="!model.decider" :href="path+model.query"> 
                 use 
             </a>
+            <a v-else :href="path+model.query+'&dec='+model.decider"> use</a>
             </div>
         </li>
     </ul>

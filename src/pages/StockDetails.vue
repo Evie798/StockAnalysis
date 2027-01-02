@@ -10,17 +10,22 @@ import {processData,performAnalysis, combineData} from '../JS/stockAnalytics.js'
 
 const route = useRoute();
 
+// get ticker to load
 const ticker = route.params.ticker;
 const urlParams = new URLSearchParams(window.location.search);
 
+// get url params, model defines model, dec says decision or not
 const model = urlParams.get('model');
+const dec = urlParams.get('dec');
 const checked = ref(false);
 
-
+// refs for plotting
 const stockData = ref(null);
 const predData = ref(null);
 const predAnalytics = ref(null);
 const plotted_arrays= ref(null);
+// ref for decisions
+const decision = ref(dec=='true')
 
 //buttons on sidebar
 const showHistory = ref(true);
@@ -29,10 +34,9 @@ const showRanges = ref(false);
 const showEMA12 = ref(false);
 const showAll = ref(false);
 
+// calling the API for model data
 onMounted(async () => {
     if (!ticker) return;
-    
-
     
     // calling the model via API
     const responsePrediction = await fetch(
@@ -136,8 +140,13 @@ function toggle(val){
   :data="predAnalytics.EMA12"
   :ticker="ticker"
   />
+<!-- decision output TO BE FINISHED-->
+<div v-if="decision && stockData">
+     <p>{{ stockData.prediction }}</p>
+</div>
 
+<div v-if="!decision">
   <input v-model="checked" type="checkbox" name="check" @change="setArray(checked)"/>
   <label for="check">add historic data to Analysis</label>
-
+</div>
 </template>

@@ -89,19 +89,48 @@ function performAnalysis(predData){
 
 /** get Comparison of Stock Performance and real data
  * @param {JSON} data gotten by API
+ * @param {boolean} dec decision model or not (regression then)
  * @return {JSON} results to plot
  */
-function processEvalData(data){
-    // closing price comparison
+function processEvalData(data,dec){
+    // direction testing - How often is it right about the stock going up or down?
+    const direction = [];
+
+    // handle decision case
+    if (dec){
+        let prevPrice = 0;
+        const up = data['prediction'][3]>0.5 
+        for (let i = 0;i<15;i++){
+            let key = Object.keys(data['stock_data']['Time Series (Daily)'])[40+i];
+            let price = data['stock_data']['Time Series (Daily)'][key]
+            if (i>0){
+                if (price-prevPrice>0 && up || price-prevPrice<0 && !up){
+                    direction.push({
+                        date:key,
+                        direction:1
+                    });
+                }
+                else{
+                    direction.push({
+                        date:key,
+                        direction:0
+                    });
+                }
+            }
+            prevPrice = price;    
+        }
+
+
+        return {direction}
+    }
     
+    // closing price comparison
     // extract predicted closing prices
     const predClosingPrices = [];
      data['prediction'].forEach(element => {
         predClosingPrices.push(element[3]);
     });;
     
-    // direction testing - How often is it right about the stock going up or down?
-    const direction = [];
 
     // extract difference of real and predicted clsing price and store in plottable array
     const difference = [];
